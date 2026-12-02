@@ -1,5 +1,4 @@
-"""Recompute the gene-age numbers of comprehensive SI Section S{B6}.2-3 from the datasets before they are used in the
-SI: per-species class counts and medians, Spearman rho (rank vs pLDDT), the matched-Neff gaps (algorithm
+"""Recompute the gene-age numbers of SI Section 1 (Tables S18-S21) from the datasets: per-species class counts and medians, Spearman rho (rank vs pLDDT), the matched-Neff gaps (algorithm
 of plot_published_suite.neff_gap), the agreement with the panel classes, and the balanced-sample summary."""
 import numpy as np
 import pandas as pd
