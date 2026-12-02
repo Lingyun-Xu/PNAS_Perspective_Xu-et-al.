@@ -13,7 +13,7 @@ Data (SI_2026/datasets):
   d-k   the four plant proteomes (Arabidopsis, rice, maize, soybean), E. coli K-12, S. cerevisiae S288C and H. sapiens
         (proteome column of Dataset S7 merged_per_protein.parquet), joined to the same data
   Neff versions (2 Nov 2026): b and h-k with the Neff of the OpenProteinSet alignment assigned to each
-        protein (Dataset S5 neff; the rows of SI Fig. S5B, which plots log10(Neff + 1)), the same species
+        protein (Dataset S5 neff; the rows of SI Fig. S4B, which plots log10(Neff + 1)), the same species
   Neff/length versions (4 Nov 2026): the same proteins with Neff divided by the query length
         (Dataset S5 neff_per_len), the quantity of the original panel b
   AF2-style Neff versions (4 Nov 2026): the same proteins with Dataset S5 AF2-style_Neff, the same
@@ -267,7 +267,7 @@ def panel_b_species(small=False, labeled=False):
 
 
 def neff_rows():
-    """the proteins of SI Fig. S5B (an OpenProteinSet alignment assigned, so Neff is defined) in the four species"""
+    """the proteins of SI Fig. S4B (an OpenProteinSet alignment assigned, so Neff is defined) in the four species"""
     m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet",
                         columns=["db_accession", "plddt_global", "neff", "neff_per_len"])
     m = m[m.neff_per_len.notna()].rename(columns={"plddt_global": "plddt"})

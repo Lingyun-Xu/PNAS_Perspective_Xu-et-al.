@@ -54,8 +54,8 @@ Fig1b_Fig1h-k/   global pLDDT versus MSA depth (b) and MSA-depth distributions w
   MSA_depth_with_plddt_34921.csv  34,921 rows: Neff, Neff/len (the "MSA depth" of the figure), Total sequences, Source
                                   (PDB chain or UniClust30 alignment), db_accession, organism_scientific, plddt
                                   (notebook Refer_back_to folder_names_and_calculate_MSA_depth.ipynb, cells 33, 44, 47-50;
-                                  organisms other than human, E. coli and yeast are the "plant" group). Section 4 of the
-                                  SI explains why this table gives a weak correlation; Table S10 lists its statistics.
+                                  organisms other than human, E. coli and yeast are the "plant" group).
+                                  orig_fig1b_why.py (scripts/analysis) shows why this table gives a weak correlation.
 
 Fig1c/   global pLDDT versus distance to the nearest PDB sequence (May 2024 PDB; notebook
          Plot_Plants_that_have_PDB.ipynb, cells 5, 7, 18-20, 27, 28)
@@ -63,17 +63,15 @@ Fig1c/   global pLDDT versus distance to the nearest PDB sequence (May 2024 PDB;
                                   nearest_PDB_protein_name, distance_to_nearest_PDB
   ECOLI_ / HUMAN_ / YEAST_to_redoPDB_distance.parquet              4,321 / 23,322 / 5,973 proteins, same columns
   AF2_ECOLI.csv, AF2_HUMAN.csv, AF2_YEAST.csv                     AFDB v4 tables with the global pLDDT, joined on accession
-  -> plant pLDDT: AF2_Plants.csv, the AFDB v4 table of the four plant proteomes (archived; its pLDDT values are also in
-     Dataset S2). Pooled n = 194,690; the regression line was fitted on a random subsample
+  -> plant pLDDT: from the AFDB v4 table of the four plant proteomes (the values are in Dataset S2). Pooled n = 194,690; the regression line was fitted on a random subsample
      of 34,921 (seed 42).
 
 Fig1d-g/   distributions of the nearest-PDB distance and Jensen-Shannon distances, plants versus E. coli, yeast and human
            (February 2025 recomputation; notebook Plots_now_for_paper.ipynb, cells 18, 20, 32, 35, 40)
   nearest_PDB_distance_Feb2025.tsv.gz  species, d_nearest_pdb: Plants 161,460, Ecoli 4,321, Yeast 5,973, Human 23,322
                                        (from min_pairwise_dist_*_021125.pt; values in the order of the embedding sets).
-                                       Reference: the complete PDB of 24 January 2025 (the plant values are identical
-                                       to round 0 of the first-version Fig. 3b map, archived).
-                                       The 1.9-threshold percentages of the main text come from these values.
+                                       Reference: the complete PDB of 24 January 2025.
+                                       The 1.9-threshold percentages of the first version of the main text come from these values.
 
 Fig2/   composition pies (percentages printed on the figure; counts below)
   Fig2_plotted_counts.tsv  the plotted counts of every panel:

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Analysis server: figures of the PNAS-formatted concise SI redrawn from the original data with the original plotting logic.
+"""Analysis server: figures of the SI redrawn from the original data with the original plotting logic. Figure numbers in
+this script are those of an earlier draft of the SI; in the current SI, s1 is main-text Fig. 1a, s3 is Fig. S2, s4 is
+Fig. S3, s5 is Fig. S4 (now drawn by figS4_msa_1x3.py), s9 is Fig. S9 and s10 is Fig. S8 (now drawn by
+figS8_published_ages_9species.py).
 Figures are drawn at the size they are printed (width in inches as placed in the SI), so point sizes are final.
 
   s1   Fig. S1  pLDDT density, 47 proteomes + Swiss-Prot, 7 groups (afdb_v6/plot_merged_7groups.py data)

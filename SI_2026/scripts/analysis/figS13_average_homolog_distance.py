@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SI Fig. S11 of the SI: change of the average homolog distance of the candidates when the proteins of
+"""SI Fig. S11: change of the average homolog distance of the candidates when the proteins of
 sel3800 (chosen against the baseline template pool; revised 14 Nov 2026) leave the candidate pool.
 
 Average homolog distance (d_avg) of a candidate: the mean ESM-2 embedding distance to the other candidates of the

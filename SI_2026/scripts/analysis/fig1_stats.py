@@ -5,7 +5,7 @@
              the same seven proteomes.
 p-values that underflow are computed in log space (correlations: t distribution via exact_p.log10_p; Kruskal-Wallis:
 chi-square, 3 df; Dunn: normal tail, Bonferroni x6; KS: first term of the Kolmogorov series).
-Also: what produces the vertical stripes of Fig. S5B, and the points outside the plotted ranges of Fig. S5."""
+Also: what produces the vertical stripes of SI Fig. S4B, and the points outside the plotted ranges of SI Fig. S4."""
 import sys
 
 import numpy as np
@@ -108,8 +108,8 @@ r7 = r7[np.isfinite(r7.neff_per_len)].copy()
 r7["grp"], r7["prot"] = r7.code.map(code), r7.code.map(name)
 report("RECOMPUTED (AFDB v6, one row per protein)", r7, "neff_per_len", "plddt_global", "neff")
 
-# ---------------------------------------------------------------- Fig. S5: stripes in B and points outside the axes
-print("\n==== Fig. S5")
+# ---------------------------------------------------------------- SI Fig. S4: stripes in B and points outside the axes
+print("\n==== SI Fig. S4")
 h = m[np.isfinite(m.neff)].copy()
 pl = h[h.tax_group7 == "Viridiplantae"]
 for lab, d in (("all", h), ("plants", pl)):

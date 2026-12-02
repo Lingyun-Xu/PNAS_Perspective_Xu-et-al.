@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Alignment depth of the selected proteins and of the plant proteins solved in 2021-2026 (Fig. S19 and its table):
+"""Alignment depth of the selected proteins and of the plant proteins solved in 2021-2026 (Fig. S17 and Table S30):
 AF2-style Neff of the OpenProteinSet alignments.
 
-Values are those of the merged AFDB v6 set (Section S4.1; Dataset S5 merged_neff.parquet); nothing is recomputed.
+Values are those of the merged AFDB v6 set (SI Section 1; Dataset S5 merged_neff.parquet); nothing is recomputed.
 Proteins without a value are left out.
   neff_sets.png        log10(AF2-style Neff + 1) of sel3800, pdb3825 (full-length) and the two random baselines
   neff_sets.tsv        per-protein values

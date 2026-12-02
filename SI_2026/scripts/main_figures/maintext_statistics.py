@@ -156,7 +156,7 @@ for s in ["PLANT", "ECOLI", "YEAST", "HUMAN"]:
     a, b = ms[ms.species == s], ts[ts.species == s]
     sfits.append({"panel": f"1b species {s}", **ols(a.msa_raw_depth / 1000, a.plddt_global)})
     sfits.append({"panel": f"1c species {s}", **ols(b.d_template_min, b.plddt_global)})
-# Neff of the assigned OpenProteinSet alignment (the proteins of SI Fig. S5B; proteins without one dropped):
+# Neff of the assigned OpenProteinSet alignment (the proteins of SI Fig. S4B; proteins without one dropped):
 # Neff per residue (first Neff version of 1b) and Neff (1b Neff version, slope per 1,000; 1h-k Neff version)
 mn = ms.dropna(subset=["neff_per_len"])
 sfits.append({"panel": "1b Neff species all", **ols(mn.neff_per_len, mn.plddt_global)})

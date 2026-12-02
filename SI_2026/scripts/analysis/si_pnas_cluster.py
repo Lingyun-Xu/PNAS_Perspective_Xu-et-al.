@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Combined figures for the PNAS-formatted concise SI, redrawn on the cluster from the saved data (no data recomputed).
+"""Combined figures for the SI, redrawn on the cluster from the saved data (no data recomputed). Figure numbers in this
+script are those of an earlier draft of the SI: Figs. S6 and S7 there are Figs. S5 and S6 of the current SI, Figs. S15-S18
+are Figs. S13-S16, and Figs. S11-S13 are Fig. S10A-C, Fig. S10D-F and main-text Fig. 3.
 
   dtemplate      d_template,min versus d_nearest (as of model building / September 2026 PDB): 2 x 3 panels A-F
-                 (full SI Figs. S18-S19 in one figure; legend fonts 1.5 x the original 7 pt)
+                 (two earlier figures in one; legend fonts 1.5 x the original 7 pt)
   s6, s15_18     PNAS Figs. S6 and S15-S18
 Figs. S11-S13 (plant_library_ABC.png, rounds_AF.png, figS13_real_vs_ai_3800.png) are drawn by
 figS11_S13_candidate_pool.py from Dataset S12.

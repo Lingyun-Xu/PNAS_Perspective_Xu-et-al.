@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Local figures for the PNAS-formatted concise SI (data already on B:).
+"""Figures of the SI drawn on the workstation. Section headers in this script use the figure numbers of an earlier draft
+of the SI: Fig. S2 there is Fig. S1 of the current SI, Fig. S8 is Fig. S7 and Fig. S14 is Fig. S12; the options ages,
+crops and annotation draw Figs. S18, S19 and S20.
 
   ages      1 x 3: A sel3800 global pLDDT versus log10(AF2-style Neff + 1) by GenEra age bin; B age composition and
             C global pLDDT by age bin (median, interquartile range) for sel3800 and the plant proteins solved in
@@ -149,7 +151,7 @@ CONT = [("frac_disordered", "Disordered fraction (AIUPred > 0.5)", "Fraction"),
 def crops():
     """the five sets, all proteins of each set (since 6 Nov 2026; before, restricted to the four crop species); panel
     definitions as titles (homologs and embedding measures are counted against the 182,286 unique plant sequences of the
-    AFDB v6 set; Section S7.5). Writes parts_set2/sets_AJ.png"""
+    AFDB v6 set; SI Section 3). Writes parts_set2/sets_AJ.png"""
     df = pd.read_csv(PC, sep="\t", low_memory=False)
     plt.rcParams.update({"font.size": 11.5, "axes.labelsize": 11.5, "xtick.labelsize": 11, "ytick.labelsize": 11})
     fig, axes = plt.subplots(5, 2, figsize=(10.8, 11.0))      # prints at 6.0 in wide under the caption

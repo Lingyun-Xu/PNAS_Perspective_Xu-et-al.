@@ -6,7 +6,7 @@ files copied between machines were checked by MD5 after transfer. Tab-separated 
 
 Alignment depth: the SI reports Neff as defined in the AlphaFold2 paper (column AF2-style_Neff) and Neff/length
 (AF2-style_Neff / query_length). The whole-alignment Neff (columns neff, neff_per_len, neff_uniclust30, log10_neff and
-their summaries) was removed from all datasets on 13 November 2026 (scripts/drop_wholealignment_neff.py; the earlier
+their summaries) was removed from all datasets on 13 November 2026 (scripts/datasets/drop_wholealignment_neff.py; the earlier
 files are in the repository history). The source data of the first version of main-text Fig. 1 (Dataset S11,
 Fig1b_Fig1h-k) keep their original columns. msa_raw_depth is the number of sequences in the AFDB MSA as given by AFDB
 (msa_depths.csv): a row count of the alignment, not the MSA depth (Neff) of the AlphaFold2 paper.
@@ -14,7 +14,7 @@ Fig1b_Fig1h-k) keep their original columns. msa_raw_depth is the number of seque
 Dataset_S1_sel3800.xlsx                   sel3800, the 3,800 candidates selected against the baseline template pool (the
                                           September 2026 PDB without the 3,825 plant sequences released since 3 Feb 2021),
                                           38 rounds of 100, with annotation, Pfam domains, disorder, AF2-style Neff and gene
-                                          age (scripts/set2_build_dataset_s2.py; 15 Nov 2026).
+                                          age (scripts/datasets/set2_build_dataset_s2.py; 15 Nov 2026).
 Numbers are those of the SI since 15 November 2026; earlier commits of the repository use earlier numbers.
 
 Dataset_S2_AFDB_v4_48_proteomes/AF2_48_model_oganisms.parquet
@@ -42,7 +42,7 @@ Dataset_S5_alignment_depth/merged_neff.parquet
     tax_group7, source, plddt_global, msa_raw_depth (number of sequences in the AFDB MSA), AF2-style_Neff (Neff of the
     OpenProteinSet UniClust30 alignments, as defined in the AlphaFold2 paper: 80% identity
     over the region non-gap in either row, effective count per column, median over columns;
-    scripts/fetch_af2style_neff.py), n_sequences, query_length, representative / rep_id / how / pident / qcov (how
+    scripts/analysis/fetch_af2style_neff.py), n_sequences, query_length, representative / rep_id / how / pident / qcov (how
     each protein received its alignment), has_msa.
 Dataset_S6_ESMFold_confidence/esmfold_vs_afdb_v6_per_protein.tsv (+ correlations)
     92,385 proteins of the 47 proteomes with an ESM Metagenomic Atlas model: db_accession, afdb_entry_id, tax_group7,
@@ -82,7 +82,7 @@ Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv (+ suite_bin_summ
 Dataset_S10_compared_protein_sets/per_protein_comparison.tsv (+ comparison_statistics.tsv)
     17,866 rows, one per protein of each compared set (sel3800 3,800; pdb3825 full-length 2,644 and constructs 3,825;
     random pool 3,800 and random with the sel3800 species mix 3,797, both drawn without sel3800), with every measure of
-    SI Section 3 (scripts/set2_compare_sets.py; 15 Nov 2026).
+    SI Section 3 (scripts/analysis/set2_compare_sets.py; 15 Nov 2026).
     Embedding measures against the 182,286 unique plant sequences of the AFDB v6 set: d_nearest_plant (pairwise distance
     to the nearest other plant sequence; Fig. S19I and Table S33), d_mean_plant (mean distance to all other plant
     sequences; Fig. S19J), both with identical sequences not counted; and, from earlier versions, d_homolog_mean (the

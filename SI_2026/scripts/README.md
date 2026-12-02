@@ -7,7 +7,7 @@ each script are placeholders for the folders of the original analysis (`/path/to
 scripts of a folder import each other by name, so keep each folder together.
 
 Figure, table and section numbers below are those of the current SI. Some script names and the folders of Dataset S12
-keep the numbering of the first SI version (for example `figS13_average_homolog_distance.py` draws Fig. S11 from folder
+keep the figure numbers of an earlier draft of the SI (for example `figS13_average_homolog_distance.py` draws Fig. S11 from folder
 FigS13); `datasets/Dataset_S12_source_data_SI_figures/README.txt` maps every folder to the current figures.
 
 Modules shared by the scripts of `search/` and `analysis/` (`select_plants`, `compute_distances`, `plant_library_distances`,
@@ -22,7 +22,7 @@ repository.
 
 | Script | Purpose |
 |---|---|
-| `si_pnas_server.py` | SI figures drawn on the analysis server (Figs. S2-S4, S8 and S9, and the AFDB v6 group comparison of the first SI version, now main-text Fig. 1a) |
+| `si_pnas_server.py` | SI figures drawn on the analysis server (Figs. S2-S4, S8 and S9, and the AFDB v6 group comparison of an earlier draft, now main-text Fig. 1a) |
 | `si_pnas_cluster.py` | SI figures drawn on the cluster (Figs. S5, S6 and S13-S16) |
 | `si_pnas_local.py` | SI figures drawn on the workstation (Figs. S1, S7 composite, S18, S19 and S20, and the earlier four-panel version of Fig. S12) |
 | `annotation_pfam_names.py` | InterPro names of the Pfam families of Fig. S20 |
@@ -34,9 +34,9 @@ repository.
 | `figS8_published_ages_9species.py` | Fig. S8, published gene ages of nine species |
 | `table_s19_human.py` | human rows of Table S19 and Dataset S9 |
 | `two_peaks_server.py` | column coverage of the alignments, and the three OpenProteinSet alignments of the same PDB chains (used by neff_two_peaks.py) |
-| `neff_two_peaks.py` | why Neff and AF2-style Neff have two peaks (SI Section 1); tables in `statistics/neff_two_peaks/` |
+| `neff_two_peaks.py` | why Neff and AF2-style Neff have two peaks (see the legend of SI Fig. S4); tables in `statistics/neff_two_peaks/` |
 | `maintext_fig1_species_tests.py` | Kruskal-Wallis and Dunn's tests of main-text Fig. 1 (four plant proteomes versus *E. coli*, *S. cerevisiae* and *H. sapiens*: closest-template distance, AF2-style Neff per residue, global pLDDT); table in `statistics/main_text_fig1/` |
-| `figS11_S13_candidate_pool.py` | Fig. S10 (candidate pool and selection rounds; option `s10ai` draws the combined figure) and the 3,800-comparison figure of the first SI version, now main-text Fig. 3, from Dataset S12 (folders FigS11-FigS13) |
+| `figS11_S13_candidate_pool.py` | Fig. S10 (candidate pool and selection rounds; option `s10ai` draws the combined figure) and the 3,800-comparison figure of an earlier draft, now main-text Fig. 3, from Dataset S12 (folders FigS11-FigS13) |
 | `figS13_average_homolog_distance.py` | Fig. S11, change of the average homolog distance when the proteins of sel3800 leave the candidate pool (Dataset S12, folder FigS13) |
 | `figS12_umap_diversity.py` | Fig. S12: HDBSCAN maps of pdb3825 and sel3800 (A, B) and their joint UMAP coloured by the distance to the nearest other protein (C, D), from Dataset S12 (folder FigS14). Uses redraw_hdbscan_maps.py |
 | `redraw_hdbscan_maps.py` | HDBSCAN-on-UMAP maps of Fig. S12 from the saved cluster tables (used by figS12_umap_diversity.py and si_pnas_local.py) |
@@ -141,12 +141,12 @@ baseline plus sel3800 (`set2`). HH-suite, MMseqs2 and Foldseek are called as com
 | `add_af2style_neff_other_datasets.py` | adds AF2-style Neff to the selection, homolog-class and gene-age datasets and FigS20 (Datasets S1, S8, S9 and S12) |
 | `build_s16_fig4.py` | Dataset S11 folder Fig4_AFDB_v6 (source data of main-text Fig. 4) |
 | `drop_wholealignment_neff.py` | removes the whole-alignment Neff columns from the datasets (13 November 2026) |
-| `s17_prepare.py` | Dataset S12: the round arrays of Fig. S10D-I (folder FigS12) to TSV, and a summary of every table |
+| `s17_prepare.py` | Dataset S12: the round arrays of Fig. S10D-F (folder FigS12) to TSV, and a summary of every table |
 | `set2_build_dataset_s2.py` | Dataset S1 (Excel), the 3,800 proteins of sel3800 |
 | `set2_genera_ages.py` | gene ages of sel3800 (Dataset S12, folder FigS20) |
 | `set2_s17_selection_files.py` | Dataset S12 folders FigS12 and FigS13 (selection rounds and evaluation distances) |
 | `set2_s17_figS14_files.py` | Dataset S12 folder FigS14 (UMAP-HDBSCAN maps and diversity measures) |
-| `si_datasets_server.py` | per-protein tables behind Figs. S3 and S9 (analysis server). Needs plot_precise_esm and plot_published_suite |
+| `si_datasets_server.py` | per-protein tables behind Figs. S3 and S8 (analysis server). Needs plot_precise_esm and plot_published_suite |
 
 ## checks/ (one-off verifications)
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Main-text Fig. 3a-c and SI Fig. S13 A-F redrawn in the style of the main-text Fig. 3 scripts (analysis server,
+"""Main-text Fig. 3 (panels a-c, and the six-panel version that was Fig. S13 of an earlier SI draft) redrawn in the style of the main-text Fig. 3 scripts (analysis server,
 /path/to/server_data/cluster_copy/redo_PDB/Plant_vs_redoPDB_distance_cal/redo_all_distance_021125/
 AF2_species_vs_050124PDB_exclude_4yearplants250117/): density maps as density_plot_for_a_specific_round.py
 (free-energy contours, 200 x 200 bins over x 0-6 and y 2-7, levels 0-6, custom colour map), differences as
 density_difference_plot_w_or_wo_cryplants.py (150 x 150 bins, levels -6 to 6, seismic). No labels, tick labels or
 colour bars on the panels, as in the originals; the colour bars are drawn separately (*_colorbar_*.png).
-Data (definitions of the selection; SI Section S6):
+Data (definitions of the selection; SI Section 3):
   candidate pool  the 179,596 unique sequences of the 182,501 AFDB v6 plant proteins without a PDB structure
   x  ESM-2 distance from a candidate to the closest sequence of the reference library (raw minimum)
   y  mean ESM-2 distance from the candidate to all 179,596 candidates (round 0 of the selection)

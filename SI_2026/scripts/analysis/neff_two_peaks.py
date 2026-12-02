@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why Neff, AF2-style Neff and Neff per residue have two peaks in the revision (SI Section S4.1), and why the original
+"""Why Neff, AF2-style Neff and Neff per residue have two peaks in the revision (see the legend of SI Fig. S4), and why the original
 Fig. 1h-k had one. KDEs as in the figures (Silverman bandwidth, 1,000 points). Peaks: local maxima of the curve, padded
 so that a maximum at the left edge counts, with a prominence of at least 3% of the highest point (1% for Neff per
 residue, whose upper peak is lower and broader); the value in parentheses is the height relative to the highest peak.

@@ -1,4 +1,4 @@
-"""Disorder by group and plant proteome for the concise PNAS SI table on disorder (canonical entries of the 47 AFDB v6
+"""Disorder by group and plant proteome for SI Table S16 (canonical entries of the 47 AFDB v6
 proteomes, seven groups as in the other group tables).
   descriptive: n, median and IQR of the AIUPred disordered fraction, share of proteins with a disordered region of
                >= 30 residues, median global pLDDT

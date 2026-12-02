@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Figs. S11-S13 of the concise PNAS SI, drawn from Dataset S12 (folders FigS11, FigS12, FigS13).
+"""SI Fig. S10 and main-text Fig. 3, drawn from Dataset S12 (folders FigS11, FigS12, FigS13). The script, its options
+(s11, s12, s13) and the folders keep the figure numbers of an earlier draft of the SI: Fig. S11 there is Fig. S10A-C of the
+current SI, Fig. S12 is Fig. S10D-F and Fig. S13 is main-text Fig. 3.
 
 Every scatter places proteins of the candidate pool against a template library, with the definitions of the selection
 (select_plants.py):
@@ -12,13 +14,13 @@ Every scatter places proteins of the candidate pool against a template library, 
      the closest sequence of the template pool (raw minimum, as in the selection)
   y  average homolog distance (d_avg): mean ESM-2 distance from the candidate to the other candidates of the candidate
      pool, itself not counted (in a selection round, to the other candidates still in the candidate pool)
-Fig. S11 (plant_library_ABC.png): A complete PDB, B PDB without pdb3825, C density difference B minus A; black dots in
+Earlier Fig. S11 (plant_library_ABC.png; now Fig. S10A-C): A complete PDB, B PDB without pdb3825, C density difference B minus A; black dots in
   A, the candidates whose closest library sequence is a pdb3825 sequence.
-Fig. S12 (rounds_AF.png; rows D-F of SI Fig. S10): sel3800 rounds 0 and 37, the first and last round;
+Earlier Fig. S12 (rounds_AF.png; now Fig. S10D-F): sel3800 rounds 0 and 37, the first and last round;
   library = baseline template pool (PDB without pdb3825) + the proteins selected in earlier rounds (sel3800 of the
   revised SI, chosen against the baseline template pool, 14 Nov 2026); black dots, the proteins selected in that
   round; F density difference last round minus round 0.
-Fig. S13 (figS13_real_vs_ai_3800.png; now main-text Fig. 3): the 175,796 candidates never selected, against the
+Earlier Fig. S13 (figS13_real_vs_ai_3800.png; now main-text Fig. 3): the 175,796 candidates never selected, against the
   baseline library (A), the baseline + pdb3825 (= complete PDB; B) and the baseline + sel3800 (C); D, E density
   differences; F share of the candidates brought closer.
 Density differences: -ln of the binned density (150 x 150 bins), each relative to its minimum, first minus second (as
@@ -183,7 +185,7 @@ def fig_s12():
 
 
 def fig_s10_combined():
-    """Fig. S10 of the SI: the candidate pool figure (A-C) above the selection rounds (D-I), one
+    """Fig. S10 of the SI: the candidate pool figure (A-C) above the selection rounds (D-F), one
     figure; fonts a little larger than in the separate figures, because the combined figure is printed smaller"""
     big = {"font.size": 18, "axes.titlesize": 18, "axes.labelsize": 19, "xtick.labelsize": 17, "ytick.labelsize": 17}
     with plt.rc_context(big):
@@ -248,7 +250,7 @@ def fig_s13():
 
 if __name__ == "__main__":
     # optional third and later arguments choose the figures (s11 s12 s13); default all three. The former Fig. S13
-    # (figS13_real_vs_ai_3800.png) is now in the main text; the SI Fig. S13 is figS13_average_homolog_distance.py
+    # (figS13_real_vs_ai_3800.png) is now in the main text; SI Fig. S11 is drawn by figS13_average_homolog_distance.py
     # "s10ai": the SI's combined Fig. S10 (candidate_pool_and_rounds_AI.png, panels A-F since 14 Nov 2026)
     todo = [a.lower() for a in sys.argv[3:]] or ["s11", "s12", "s13"]
     for name, fn in (("s11", fig_s11), ("s12", fig_s12), ("s13", fig_s13), ("s10ai", fig_s10_combined)):

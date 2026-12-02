@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Analysis server: per-protein tables behind PNAS concise SI Figs. S4 and S10 that exist only as raw inputs or summaries.
+"""Analysis server: per-protein tables behind SI Figs. S3 and S8 (Datasets S6 and S9) that exist only as raw inputs or summaries.
 Uses the same loading code as the figure scripts. Output: /path/to/server_data/si_pnas/datasets/ (originals untouched).
 
-  esmfold_vs_afdb_v6_per_protein.tsv   Fig. S4: AFDB v6 global pLDDT and ESMFold pLDDT (ESM Metagenomic Atlas, full
+  esmfold_vs_afdb_v6_per_protein.tsv   Fig. S3: AFDB v6 global pLDDT and ESMFold pLDDT (ESM Metagenomic Atlas, full
                                        precision, 0-100) for the 92,385 identical sequences plotted
-  published_gene_ages_afdb_v6.tsv      Fig. S10: published GenEra gene ages (Barrera-Redondo et al., 8 species) joined
+  published_gene_ages_afdb_v6.tsv      Fig. S8: published GenEra gene ages (Barrera-Redondo et al., 8 species) joined
                                        to AFDB v6 proteins by UniProt accession (all joined rows; the figure uses the
                                        age bins all_life, eukaryotes, kingdom_only, family, species)
 """

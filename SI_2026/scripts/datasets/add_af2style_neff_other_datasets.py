@@ -1,6 +1,6 @@
 """Add AF2-style Neff to the other datasets that carry Neff (Datasets S1, S8, S9 and S12, FigS20), from Dataset S5
 by UniProt accession, next to the Neff column; add its median and quartiles to the summary tables of Datasets S8 and
-S14. Before anything is written, the Neff of each table must equal the Neff of Dataset S5 for the same accession, and
+S9. Before anything is written, the Neff of each table must equal the Neff of Dataset S5 for the same accession, and
 the Neff columns of the summary tables must be reproduced from the per-protein table. All other columns stay as they are.
 FigS19/neff_sets.tsv is written by plot_neff_sets.py.
 Usage: python add_af2style_neff_other_datasets.py <SI_2026/datasets>"""
@@ -35,7 +35,7 @@ def with_column(t, acc, neff_col, name):
 
 # ---------------------------------------------------------------- Dataset S8
 p = D / "Dataset_S8_homolog_class/panel_strata.parquet"
-s13 = with_column(pd.read_parquet(p), "db_accession", "neff", "S13 panel_strata")
+s13 = with_column(pd.read_parquet(p), "db_accession", "neff", "S8 panel_strata")
 p2 = D / "Dataset_S8_homolog_class/panel_bin_summary.csv"
 b13 = pd.read_csv(p2)
 g = s13.groupby(["tax_group7", "panel_bin"])
@@ -47,11 +47,11 @@ assert (m.neff_median - m.neff_median_new).abs().max() < 0.06, (m.neff_median - 
 b13new = m.drop(columns=["tax_group7", "panel_bin", "neff_median_new"])
 for c in ("af2style_median", "af2style_q25", "af2style_q75"):
     b13new[c] = b13new[c].round(1)
-print("S13 summary: Neff medians reproduced;", len(b13new), "rows", flush=True)
+print("S8 summary: Neff medians reproduced;", len(b13new), "rows", flush=True)
 
 # ---------------------------------------------------------------- Dataset S9
 p3 = D / "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv"
-s14 = with_column(pd.read_csv(p3, sep="\t", low_memory=False), "db_accession", "neff", "S14 published ages")
+s14 = with_column(pd.read_csv(p3, sep="\t", low_memory=False), "db_accession", "neff", "S9 published ages")
 p4 = D / "Dataset_S9_published_gene_ages/suite_bin_summary.csv"
 b14 = pd.read_csv(p4)
 g = s14.groupby(["proteome", "age_bin"])
@@ -59,12 +59,12 @@ sm = pd.DataFrame({"neff_median_new": g.neff.median(), "af2style_median": g[COL]
 m = b14.merge(sm, on=["proteome", "age_bin"], how="left")
 assert m.af2style_median.notna().all()
 d = (m.neff_median - m.neff_median_new).abs().max()
-print("S14 summary: largest difference of the Neff medians", d, flush=True)
+print("S9 summary: largest difference of the Neff medians", d, flush=True)
 assert d < 0.06
 b14new = m.drop(columns=["neff_median_new"])
 b14new.insert(b14new.columns.get_loc("neff_median") + 1, "af2style_median", b14new.pop("af2style_median").round(1))
 p5 = D / "Dataset_S9_published_gene_ages/genera_balanced_sample_ages.csv"
-s14b = with_column(pd.read_csv(p5), "gene", "neff", "S14 balanced sample")
+s14b = with_column(pd.read_csv(p5), "gene", "neff", "S9 balanced sample")
 p6 = D / "Dataset_S9_published_gene_ages/genera_balanced_sample_summary.csv"
 b14b = pd.read_csv(p6)
 g = s14b.groupby(["tax_group7", "age_bin"])
@@ -72,7 +72,7 @@ sm = pd.DataFrame({"neff_median_new": g.neff.median(), "af2style_median": g[COL]
 m = b14b.merge(sm, left_on=["group", "bin"], right_on=["tax_group7", "age_bin"], how="left")
 assert m.loc[m.n > 0, "tax_group7"].notna().all()
 d = (m.neff_median - m.neff_median_new).abs().max()
-print("S14 balanced summary: largest difference of the Neff medians", d, flush=True)
+print("S9 balanced summary: largest difference of the Neff medians", d, flush=True)
 assert d < 0.06
 b14bnew = m.drop(columns=["tax_group7", "age_bin", "neff_median_new"])
 b14bnew["af2style_median"] = b14bnew.af2style_median.round(1)
@@ -81,7 +81,7 @@ b14bnew["af2style_median"] = b14bnew.af2style_median.round(1)
 frames = {}
 for tag in ("sel3800",):
     q = D / f"Dataset_S12_source_data_SI_figures/FigS20/{tag}_genera_ages.csv"
-    frames[q] = with_column(pd.read_csv(q), "db_accession", "neff", f"S17 FigS20 {tag}")
+    frames[q] = with_column(pd.read_csv(q), "db_accession", "neff", f"S12 FigS20 {tag}")
 
 # ---------------------------------------------------------------- the selection dataset (xlsx)
 xl = {}
@@ -92,7 +92,7 @@ for name in ("Dataset_S1_sel3800.xlsx",):
     t = with_column(data, "uniprot_accession", "neff_uniclust30", name)
     old = "Neff (OpenProteinSet UniClust30);"
     assert notes.README.str.contains(old, regex=False).sum() == 1
-    notes["README"] = notes.README.str.replace(old, "Neff and AF2-style Neff (OpenProteinSet UniClust30 alignments; Section S4.1);", regex=False)
+    notes["README"] = notes.README.str.replace(old, "Neff and AF2-style Neff (OpenProteinSet UniClust30 alignments; SI Section 1);", regex=False)
     xl[q] = (notes, t)
 
 # ---------------------------------------------------------------- all checks passed: write

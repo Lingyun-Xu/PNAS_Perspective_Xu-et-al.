@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables S11-S14, S25 and S26 of the concise PNAS SI with AF2-style Neff added: the tests of stats_server.py on
+"""Tables S8-S11, S22 and S23 of the SI with AF2-style Neff added: the tests of stats_server.py on
 log10(AF2-style_Neff + 1) from Dataset S5, by group and plant proteome (organisms from Dataset S12; proteome entries, not
 the Swiss-Prot entries of the same species). The new rows go after those of Neff in group_tests.tsv, among_plant_dunn.tsv and correlation_tests.tsv; existing rows are not changed.
 First recomputes the Neff rows with the same code and stops unless they reproduce the existing ones.

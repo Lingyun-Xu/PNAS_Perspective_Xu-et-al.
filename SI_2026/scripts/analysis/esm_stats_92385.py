@@ -1,4 +1,4 @@
-"""ESMFold rows of Tables S24/S25 recomputed on all 92,385 proteins of Dataset S6 (stats_server.py read only
+"""ESMFold rows of Tables S22 and S23 recomputed on all 92,385 proteins of Dataset S6 (stats_server.py read only
 scores_precise.jsonl, 92,322 proteins, omitting the 63 Atlas scores already stored at full precision). Same functions
 as stats_server.py: Kruskal-Wallis with epsilon^2 = H/(n-1); plants vs each group, Cliff's delta from Mann-Whitney U,
 Holm; among the four plant proteomes, Kruskal-Wallis, epsilon^2, Dunn (tie-corrected, Holm) with Cliff's delta."""

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Plant versus other groups, and among the four plant proteomes, for the ESM-2 distance to templates
-(concise PNAS SI Figs. S6-S7 and Tables S16-S18; full SI Section S{B7}.3). Same tests as stats_server.py (imported):
+(SI Figs. S5 and S6 and Tables S13-S15). Same tests as stats_server.py (imported):
   distributions: Kruskal-Wallis (epsilon^2); plants vs each group, Cliff's delta (Holm); among plants, Dunn-Holm
   correlation of global pLDDT with each distance per group and plant proteome (Fisher z vs plants, Holm; Cochran Q)
 Measures (AFDB v6 models without their own PDB structure, template_distances.parquet = Dataset S12 FigS06_S07):

@@ -1,4 +1,4 @@
-"""Dataset S12 (source data of SI figures): convert the Fig. S12 round arrays to one TSV, and print the shape and
+"""Dataset S12 (source data of SI figures): convert the round arrays of Fig. S10D-F (folder FigS12) to one TSV, and print the shape and
 columns of every table in the folder (for the README)."""
 import json
 import shutil

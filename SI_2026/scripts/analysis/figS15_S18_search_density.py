@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Figs. S15-S18 of the concise PNAS SI (HHsearch and Foldseek top-hit changes), drawn from Dataset S12 (FigS15_S18).
+"""SI Figs. S13-S16 (HHsearch and Foldseek top-hit changes; Figs. S15-S18 of an earlier draft, whose numbers the script
+and the folder keep), drawn from Dataset S12 (folder FigS15_S18).
 
 Local version of s15_18() in si_pnas_cluster.py (same data, bins, colours and layout); only the axis names differ:
   x  top-hit distance: the Euclidean distance between the ESM-2 (650M) mean embeddings of a plant protein and of its

@@ -1,4 +1,4 @@
-"""Tables S16-S18 with the nearest-PDB distance in the September 2026 PDB (d_nearest_now, Fig. S7 D-F) added, with the
+"""Tables S13-S15 with the nearest structure template distance in the September 2026 PDB (d_nearest_now, Fig. S6D-F) added, with the
 tests of dtemplate_stats.py (stats_server.py functions). Also recomputes the ESMFold rows of the main statistics files on
 all 92,385 proteins (Dataset S6). Writes to <out_dir>; the caller compares with SI_2026/statistics and installs."""
 import sys
@@ -15,7 +15,7 @@ ST = Path("/path/to/project/SI_2026/statistics")
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 
-# ---------------------------------------------------------------- template distances (Tables S16-S18)
+# ---------------------------------------------------------------- template distances (Tables S13-S15)
 df = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "plddt_global", "tax_group7", "in_pdb", "organism_scientific",
                               "d_template_min", "d_nearest_asof", "d_nearest_now"])

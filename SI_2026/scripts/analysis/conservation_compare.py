@@ -1,4 +1,4 @@
-"""Plants versus other groups and species in conservation and gene age (concise PNAS SI, Section S4.4).
+"""Plants versus other groups and species in conservation and gene age (SI Section 1; Tables S18-S21).
 A. Homolog classes within the 47 proteomes (Dataset S8): class composition per group and plant proteome, share
    restricted to the own kingdom, number of other same-kingdom proteomes in the panel, chi-square tests (plants vs
    each eukaryotic group; among plant proteomes), species-only share of every eukaryotic proteome.

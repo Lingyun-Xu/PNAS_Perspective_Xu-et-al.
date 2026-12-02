@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Top-hit changes of HHsearch and Foldseek when sel3800 or pdb3825 is added to the baseline template pool
-(source data of SI Figs. S15-S18 and their tables).
+(source data of SI Figs. S13-S16 and Tables S28 and S29).
 
   comparison   before search                      after search
   sel3800      baseline (Sept 2026 PDB - pdb3825)  baseline + sel3800 (the 3,800 AFDB v6 models, named sel_AF-...)
