@@ -1,5 +1,5 @@
 """Why the original Fig. 1b correlation was weak (rho = 0.20): composition of the 34,921-row table and the same
-measure on the revision alignments (Dataset S10), restricted step by step."""
+measure on the revision alignments (Dataset S5), restricted step by step."""
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
@@ -34,10 +34,10 @@ a = o.groupby("db_accession").agg(nl=("Neff/len", "median"), neff=("Neff", "medi
 print("one row per protein: Neff/len", rho(a.nl, a.pl4), "| Neff", rho(a.neff, a.pl4))
 
 # ---------------------------------------------------------------- revision alignments, same seven proteomes
-m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["db_accession", "length", "source", "how", "plddt_global", "neff", "neff_per_len",
                              "query_length", "msa_raw_depth"])
-v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S6_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet",
+v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S3_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet",
                      columns=["db_accession", "proteome_tar"])
 v6["code"] = v6["proteome_tar"].str.extract(r"^UP\d+_\d+_([A-Z0-9]+)_v6")[0]
 SEVEN = {"HUMAN", "YEAST", "ECOLI", "ARATH", "ORYSJ", "MAIZE", "SOYBN"}
@@ -45,7 +45,7 @@ v7 = v6[v6["code"].isin(SEVEN)].drop_duplicates("db_accession")[["db_accession",
 m7 = m.merge(v7, on="db_accession")
 m7 = m7[np.isfinite(m7["neff"])]
 m7["in_orig"] = m7["db_accession"].isin(a.index)
-print("\n== revision alignments (Dataset S10), seven proteomes")
+print("\n== revision alignments (Dataset S5), seven proteomes")
 print("proteins with Neff", len(m7), "of which in original set", int(m7["in_orig"].sum()))
 for lab, d in (("all seven proteomes", m7), ("original proteins", m7[m7.in_orig]), ("other proteins", m7[~m7.in_orig])):
     print(f"{lab:22s} Neff/len {rho(d.neff_per_len, d.plddt_global)} | log Neff {rho(d.neff, d.plddt_global)}"

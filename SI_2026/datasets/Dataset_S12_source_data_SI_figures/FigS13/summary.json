@@ -1,0 +1,17 @@
+{
+ "n_eval": 175796,
+ "selection_reproduction": {
+  "rounds_identical": 38,
+  "rounds": 38,
+  "same_order_within_rounds": false,
+  "saved_pool_sums_max_rel_diff": 5.184209411263434e-08,
+  "saved_baseline_minima_max_abs_diff": 0.00390625,
+  "saved_sept2026_minima_max_abs_diff": 0.00390625,
+  "n_selected": 3800
+ },
+ "near_identical_lt_0.05": {
+  "base": 94,
+  "real": 155,
+  "ai": 94
+ }
+}

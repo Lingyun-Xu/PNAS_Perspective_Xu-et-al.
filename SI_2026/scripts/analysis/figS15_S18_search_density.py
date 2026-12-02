@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Figs. S15-S18 of the concise PNAS SI (HHsearch and Foldseek top-hit changes), drawn from Dataset S17 (FigS15_S18).
+"""Figs. S15-S18 of the concise PNAS SI (HHsearch and Foldseek top-hit changes), drawn from Dataset S12 (FigS15_S18).
 
 Local version of s15_18() in si_pnas_cluster.py (same data, bins, colours and layout); only the axis names differ:
   x  top-hit distance: the Euclidean distance between the ESM-2 (650M) mean embeddings of a plant protein and of its
      top search hit (HHsearch, the best hit with probability >= 50%; Foldseek, the best hit with E <= 1e-3)
-  y  average homolog distance (d_avg): mean distance to the other candidates of the candidate pool (Dataset S17 as
-     corrected on 6 Nov 2026; before, the mean distance to all plant sequences of AFDB v6, itself included)
-Files: <S17>/FigS15_S18/{hhsearch,foldseek}_cohort.tsv (axis limits) and {search}_{sel3800,pdb3825}_pairs.tsv
+  y  average homolog distance (d_avg): mean distance to the other candidates of the candidate pool
+Both comparisons start from the baseline template pool (September 2026 PDB without pdb3825): sel3800 adds the 3,800
+selected models, pdb3825 the 3,825 recent plant PDB sequences (set2_search_density.py on the cluster).
+Files: <Dataset_S12 dir>/FigS15_S18/{hhsearch,foldseek}_cohort.tsv (axis limits) and {search}_{sel3800,pdb3825}_pairs.tsv
 (d_before, d_after, d_average_homolog, top_is_added). Writes figS_{search}_{comp}_density_change.png.
-Usage: python figS15_S18_search_density.py <Dataset_S17 dir> <output dir>"""
+Usage: python figS15_S18_search_density.py <Dataset_S12 dir> <output dir>"""
 import sys
 from pathlib import Path
 
@@ -79,7 +80,7 @@ def main():
     ally = np.concatenate([df.d_average_homolog.to_numpy(float) for df in coh.values()])
     xlim = (0.0, float(np.nanpercentile(allx, 99.9)) * 1.05)
     ylim = (float(np.nanpercentile(ally, 0.1)) * 0.97, float(np.nanpercentile(ally, 99.9)) * 1.03)
-    labels = {"sel3800": ("September 2026 PDB template pool", "September 2026 PDB template pool + sel3800"),
+    labels = {"sel3800": ("baseline template pool", "baseline template pool + sel3800"),
               "pdb3825": ("baseline template pool", "September 2026 PDB template pool")}
     for search, name in (("hhsearch", "HHsearch"), ("foldseek", "Foldseek")):
         for comp in ("sel3800", "pdb3825"):

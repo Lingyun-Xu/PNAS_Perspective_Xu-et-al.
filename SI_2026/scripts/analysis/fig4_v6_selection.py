@@ -6,14 +6,16 @@ PDB chain (select_plants.load_pool, as main-text Fig. 3 and the selections); ESM
 residues only, truncation at 1,022 tokens) of template_v6.
 Template pools, one run each:
   thermostability  FireProtDB wild types, mega-scale Dataset 2/3 sequences and Meltome Atlas proteins
-                   (inputs/thermostability_library.pt: the February 2025 embeddings, packed with their ids)
+                   (inputs/thermostability_library_2025.pt: the February 2025 embeddings, packed with their ids)
+                   plus every other protein sequence of mega-scale Dataset 1 (emb_megaD1_p*), 1,778,010 in all
   mavedb           the 1,170 unique MaveDB target sequences (November 2024 export), v6 extractor (emb_mavedb)
   mdcath           the 5,398 mdCATH domains (CATH v4.2.0 domain sequences), v6 extractor (emb_mdcath)
 Selection as in the first version of Fig. 4 (analysis_avg_vs_min_L2_scaled.py, no pLDDT term): score =
 (d_min / ||d_min||) / (d_avg / ||d_avg||), whose ranking equals that of d_min / d_avg; the top N candidates of each
-round move from the candidate pool into the template pool and all distances are updated (incrementally, as
-counterfactual_selection.greedy: the pool sums and template minima are computed once and updated with the distances
-to each round's picks). Saved for rounds 0 (template pool alone), 1 (after the first round) and R (after all R
+round move from the candidate pool into the template pool and all distances are updated (incrementally, as in
+set2_selection_states.py: the pool sums and template minima are computed once and updated with the distances to
+each round's picks; the round-0 pool sums are those saved by the first run of the plant selection,
+counterfactual/pool_sums_round0.npy, checked on 32 rows). Saved for rounds 0 (template pool alone), 1 (after the first round) and R (after all R
 rounds: 20 x 500 thermostability and mdCATH, 40 x 50 MaveDB): the candidates still in the pool, d_min (distance to the
 nearest sequence of the template pool) and d_avg (mean distance to the other candidates still in the pool, own zero
 distance excluded, as in main-text Fig. 3). Usage: python fig4_v6_selection.py [run ...]"""
@@ -34,11 +36,12 @@ import torch
 import compute_distances as cd
 import plant_library_distances as pl
 import select_plants as sp
-from counterfactual_selection import distances, min_to, sq_norm
+from embedding_distances import distances, min_to, sq_norm
 
 W = CAMP / "fig4_v6"
 OUT = W / "results"
-RUNS = {"thermostability": (20, 500), "thermostability_2025": (20, 500), "mavedb": (40, 50), "mdcath": (20, 500)}
+RUNS = {"thermostability": (20, 500), "mavedb": (40, 50), "mdcath": (20, 500)}
+# (a comparison run with the thermostability pool of the first version, 781,273 sequences, was removed on 14 Nov 2026)
 
 
 def log(msg):

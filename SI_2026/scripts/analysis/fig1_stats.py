@@ -1,7 +1,7 @@
 """Statistics of main-text Fig. 1b and 1h-k, with the code of the 2024 notebook
 (Refer_back_to folder_names_and_calculate_MSA_depth.ipynb, cells 39, 40, 44-50):
   original   AFDB v4 global pLDDT, 34,921 chain-level rows (MSA_depth_with_plddt_34921.csv);
-  recomputed AFDB v6 global pLDDT and Neff per residue of the revision alignments (Dataset S10), one row per protein of
+  recomputed AFDB v6 global pLDDT and Neff per residue of the revision alignments (Dataset S5), one row per protein of
              the same seven proteomes.
 p-values that underflow are computed in log space (correlations: t distribution via exact_p.log10_p; Kruskal-Wallis:
 chi-square, 3 df; Dunn: normal tail, Bonferroni x6; KS: first term of the Kolmogorov series).
@@ -98,8 +98,8 @@ o["prot"] = o.organism_scientific.str.split().str[:2].str.join(" ")
 report("ORIGINAL (AFDB v4, 34,921 rows)", o, "Neff/len", "plddt", "Neff")
 
 # ---------------------------------------------------------------- recomputed, AFDB v6
-m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S10_alignment_depth/merged_neff.parquet")
-v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S6_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet", columns=["db_accession", "proteome_tar"])
+m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S5_alignment_depth/merged_neff.parquet")
+v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S3_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet", columns=["db_accession", "proteome_tar"])
 v6["code"] = v6.proteome_tar.str.extract(r"^UP\d+_\d+_([A-Z0-9]+)_v6")[0]
 code = {"ARATH": "PLANT", "ORYSJ": "PLANT", "MAIZE": "PLANT", "SOYBN": "PLANT", "HUMAN": "HUMAN", "YEAST": "YEAST", "ECOLI": "ECOLI"}
 name = {"ARATH": "Arabidopsis", "ORYSJ": "rice", "MAIZE": "maize", "SOYBN": "soybean"}

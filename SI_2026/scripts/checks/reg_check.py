@@ -1,7 +1,7 @@
-"""AIUPred regressions of Dataset S12 (all proteins): coefficients for the SI table, and the counts behind them."""
+"""AIUPred regressions of Dataset S7 (all proteins): coefficients for the SI table, and the counts behind them."""
 import pandas as pd
 
-D = "/path/to/project/SI_2026/datasets/Dataset_S12_disorder/"
+D = "/path/to/project/SI_2026/datasets/Dataset_S7_disorder/"
 r = pd.read_csv(D + "regressions.csv")
 r = r[(r.disorder_source == "aiupred") & (r.data == "all proteins")].copy()
 r["term"] = r.term.str.replace(r"C\(superkingdom, Treatment\('Viridiplantae'\)\)\[T\.(\w+)\]", r"group:\1", regex=True)

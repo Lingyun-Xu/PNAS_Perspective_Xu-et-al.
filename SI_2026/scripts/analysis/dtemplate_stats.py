@@ -3,7 +3,7 @@
 (concise PNAS SI Figs. S6-S7 and Tables S16-S18; full SI Section S{B7}.3). Same tests as stats_server.py (imported):
   distributions: Kruskal-Wallis (epsilon^2); plants vs each group, Cliff's delta (Holm); among plants, Dunn-Holm
   correlation of global pLDDT with each distance per group and plant proteome (Fisher z vs plants, Holm; Cochran Q)
-Measures (AFDB v6 models without their own PDB structure, template_distances.parquet = Dataset S17 FigS06_S07):
+Measures (AFDB v6 models without their own PDB structure, template_distances.parquet = Dataset S12 FigS06_S07):
   d_template_min  distance to the closest template used by the model (906,513 models with a mapped template)
   d_nearest_asof  distance to the nearest PDB sequence available when the model was built (951,630 models)
   d_nearest_now   distance to the nearest PDB sequence in the September 2026 PDB (951,630 models; added 1 Nov 2026)

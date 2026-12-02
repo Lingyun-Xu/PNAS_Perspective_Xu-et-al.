@@ -1,5 +1,5 @@
 import pandas as pd
-p = "/path/to/project/SI_2026/datasets/Dataset_S16_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv"
+p = "/path/to/project/SI_2026/datasets/Dataset_S11_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv"
 c = pd.read_csv(p, sep="\t", keep_default_na=False)
 c.loc[(c.panel == "2b") & (c.group.isin(["nan", ""])), "group"] = "hand-assigned, mapping not saved"
 e = c[c.panel == "2e"].copy()

@@ -1,4 +1,4 @@
-"""Dataset S16: source data of the main-text figures (Figs. 1-3; Fig. 4a reuses Fig. 3, Fig. 4b has no data).
+"""Dataset S11: source data of the main-text figures (Figs. 1-3; Fig. 4a reuses Fig. 3, Fig. 4b has no data).
 Inputs were located in the 2024-2026 notebooks (workstation /path/to/home), their copies (MD5-identical) and the
 analysis server (moved from the cluster; pulled to a local working folder (s16_raw) with MD5 checks). Tensors (.pt) are converted to TSV; the
 plotted counts of Fig. 2 are recomputed with the notebook logic and checked against the printed or labelled values."""
@@ -16,7 +16,7 @@ import torch
 B = Path("/path/to/project")
 H = Path("/path/to/home")
 RAW = Path("/path/to/scratch/s16_raw")
-OUT = B / "SI_2026/datasets/Dataset_S16_source_data_main_text_figures"
+OUT = B / "SI_2026/datasets/Dataset_S11_source_data_main_text_figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -43,7 +43,7 @@ def tensor(path):
 
 # ---------------------------------------------------------------- Fig. 1a: global pLDDT by group (AFDB v4)
 print("Fig. 1a")
-d = pd.read_parquet(B / "SI_2026/datasets/Dataset_S4_AFDB_v4_48_proteomes/AF2_48_model_oganisms.parquet",
+d = pd.read_parquet(B / "SI_2026/datasets/Dataset_S2_AFDB_v4_48_proteomes/AF2_48_model_oganisms.parquet",
                     columns=["pdbx_PDB_id_code", "db_accession", "organism_scientific", "plddt"])
 gm = pd.read_csv(B / "alphafoldDB/AF2_unique_species_find_what_they_are_shortenedagain_082524.csv", encoding="ISO-8859-1")
 gm["group"] = gm["superkindom"].astype(str).str.replace(r"[^A-Za-z]", "", regex=True)

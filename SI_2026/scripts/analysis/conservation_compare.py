@@ -1,12 +1,12 @@
 """Plants versus other groups and species in conservation and gene age (concise PNAS SI, Section S4.4).
-A. Homolog classes within the 47 proteomes (Dataset S13): class composition per group and plant proteome, share
+A. Homolog classes within the 47 proteomes (Dataset S8): class composition per group and plant proteome, share
    restricted to the own kingdom, number of other same-kingdom proteomes in the panel, chi-square tests (plants vs
    each eukaryotic group; among plant proteomes), species-only share of every eukaryotic proteome.
-B. Published GenEra maps (Dataset S14): young-gene shares with 95% Wilson intervals, chi-square tests (pooled plants vs
+B. Published GenEra maps (Dataset S9): young-gene shares with 95% Wilson intervals, chi-square tests (pooled plants vs
    pooled animals / fungi; each plant species vs each animal and fungal species), pLDDT within each age class (plants
    vs animals, plants vs fungi: Mann-Whitney U, Cliff's delta, Holm), and the plant mean pLDDT reweighted to the
    animal and fungal age composition.
-C. Balanced GenEra sample (Dataset S14): plants vs each group, chi-square on the four age bins, young share with CI.
+C. Balanced GenEra sample (Dataset S9): plants vs each group, chi-square on the four age bins, young share with CI.
 Usage: python conservation_compare.py <out_dir>"""
 import sys
 from pathlib import Path
@@ -52,7 +52,7 @@ def holm(p):
 
 
 # ---------------------------------------------------------------- A. homolog classes (panel)
-P = pd.read_parquet(D / "Dataset_S13_homolog_class/panel_strata.parquet")
+P = pd.read_parquet(D / "Dataset_S8_homolog_class/panel_strata.parquet")
 P["group"] = P.tax_group7.replace({"Parasitic Worms": "Parasitic worms"})
 CL = ["universal", "eukaryote_wide", "kingdom_only", "family_or_genus", "species_only"]
 PL = {"Arabidopsis thaliana": "Arabidopsis", "Glycine max": "soybean", "Oryza sativa subsp. japonica": "rice",
@@ -103,7 +103,7 @@ per_prot.to_csv(out / "panel_species_only_per_proteome.tsv", sep="\t", index=Fal
 print(per_prot.groupby("group")["species-only %"].agg(["min", "median", "max", "size"]).round(1).to_string())
 
 # ---------------------------------------------------------------- B. published GenEra maps (nr)
-S = pd.read_csv(D / "Dataset_S14_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
+S = pd.read_csv(D / "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
 BINS = ["all_life", "eukaryotes", "kingdom_only", "family", "species"]
 S = S[S.age_bin.isin(BINS)].copy()
 KIND = {"ARATH": "plant", "ORYSJ": "plant", "SOYBN": "plant", "MOUSE": "animal", "DROME": "animal", "CAEEL": "animal",
@@ -169,7 +169,7 @@ print(pd.DataFrame(rw).round(2).to_string(index=False))
 pd.DataFrame(rw).to_csv(out / "published_maps_reweighting.tsv", sep="\t", index=False)
 
 # ---------------------------------------------------------------- C. balanced GenEra sample (our runs)
-G = pd.read_csv(D / "Dataset_S14_published_gene_ages/genera_balanced_sample_ages.csv")
+G = pd.read_csv(D / "Dataset_S9_published_gene_ages/genera_balanced_sample_ages.csv")
 G = G[G.age_bin.isin(["all_life", "eukaryotes", "kingdom_only", "family_or_genus"])].copy()
 G["group"] = G.tax_group7.replace({"Parasitic Worms": "Parasitic worms"})
 rows = []

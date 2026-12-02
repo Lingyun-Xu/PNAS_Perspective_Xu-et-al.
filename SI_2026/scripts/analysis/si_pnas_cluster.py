@@ -5,7 +5,7 @@
                  (full SI Figs. S18-S19 in one figure; legend fonts 1.5 x the original 7 pt)
   s6, s15_18     PNAS Figs. S6 and S15-S18
 Figs. S11-S13 (plant_library_ABC.png, rounds_AF.png, figS13_real_vs_ai_3800.png) are drawn by
-figS11_S13_candidate_pool.py from Dataset S17.
+figS11_S13_candidate_pool.py from Dataset S12.
 
 Output: /path/to/cluster/si_pnas/out/*.png (300 dpi). Original files are not touched.
 Usage: python si_pnas_cluster.py [dtemplate|s6|s15_18 ...]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fig. S12 of the SI (7 Nov 2026), from Dataset S17 folder FigS14:
-  A, B  HDBSCAN clusters on the UMAP of each set (pdb3825 K = 97; sel3800 K = 109), drawn as in
+"""Fig. S12 of the SI (7 Nov 2026), from Dataset S12 folder FigS14:
+  A, B  HDBSCAN clusters on the UMAP of each set (pdb3825 K = 97; sel3800 K = 115), drawn as in
         redraw_hdbscan_maps.py (the former panels A and B)
   C, D  one UMAP of both sets together (embeddings standardized over the 7,625 proteins of both sets, PCA50, UMAP
         n_neighbors 30, min_dist 0.45; coordinates of plot_dr_diversity_umap_opt.py), C pdb3825 and D sel3800 with
@@ -8,7 +8,7 @@
         standardized 1,280-dimensional space (NN1; PowerNorm gamma 0.55 between the 2nd and 98th percentiles, magma,
         as in joint_umap_colored_by_nn1.png). No titles: set names, sizes and the colour explanation are in the legend.
 The colour bar has its own column at the right edge, so it does not cover panel D.
-Usage: python figS12_umap_diversity.py <Dataset_S17 dir> <output .png>"""
+Usage: python figS12_umap_diversity.py <Dataset_S12 dir> <output .png>"""
 import sys
 from pathlib import Path
 
@@ -25,7 +25,7 @@ import redraw_hdbscan_maps as rh  # noqa: E402
 S17, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 F = S17 / "FigS14"
 AB = [("hdbscan_on_umap2_nn30_md0.45_K97_best_mcs14_ms3_eps0.05_eom_clusters.tsv", "PDB plant set (pdb3825), n = 3,825"),
-      ("hdbscan_on_umap2_nn30_md0.45_K109_best_mcs12_ms3_eps0.05_leaf_clusters.tsv", "Selection sel3800, n = 3,800")]
+      ("hdbscan_on_umap2_nn30_md0.45_K115_best_mcs12_ms3_eps0.1_leaf_clusters.tsv", "Selection sel3800, n = 3,800")]
 
 joint = pd.read_csv(F / "joint_umap_nn1_pdb3825_sel3800.tsv", sep="\t")
 xy = joint[["umap1", "umap2"]].to_numpy(float)

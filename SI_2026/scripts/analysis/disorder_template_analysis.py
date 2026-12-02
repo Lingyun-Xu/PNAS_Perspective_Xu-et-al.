@@ -1,9 +1,9 @@
 """Disorder versus template distance as explanations of low pLDDT. Replaces the earlier regression, which used a template yes/no covariate
 (93% of models have a template) and did not include template distance.
 
-Proteins: canonical entries of the 47 AFDB v6 proteomes (Dataset S12, one model per accession) without their own PDB
+Proteins: canonical entries of the 47 AFDB v6 proteomes (Dataset S7, one model per accession) without their own PDB
 structure, with a template mapped to an embedding and an AFDB MSA depth: 489,973 proteins. Template distance from
-Dataset S17 (FigS06_S07/template_distances.parquet): ESM-2 distance to the closest template used (d_template_min).
+Dataset S12 (FigS06_S07/template_distances.parquet): ESM-2 distance to the closest template used (d_template_min).
 
 1. Within each group and plant proteome: Spearman rho of global pLDDT with disordered fraction, template distance and
    MSA depth, and the partial Spearman rho of each with the other two held fixed (Pearson correlation of the rank
@@ -31,11 +31,11 @@ GROUPS = ["Viridiplantae", "Archaea", "Bacteria", "Protist", "Fungi", "Animalia"
 MEAS = [("frac_disordered", "disordered fraction"), ("d_template_min", "template distance"),
         ("log_depth", "MSA depth")]
 
-dis = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet",
+dis = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet",
                       columns=["db_accession", "organism_scientific", "plddt_global", "plddt_ordered",
                                "frac_disordered", "msa_raw_depth", "length"])
 dis = dis[~dis.db_accession.duplicated(keep=False)]
-td = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+td = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "tax_group7", "in_pdb", "d_template_min"])
 df = dis.merge(td, on="db_accession", how="inner")
 df["group"] = df.tax_group7.replace({"Parasitic Worms": "Parasitic worms"})

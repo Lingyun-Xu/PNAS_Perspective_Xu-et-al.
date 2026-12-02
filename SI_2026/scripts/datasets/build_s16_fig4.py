@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Add the AFDB v6 version of main-text Fig. 4 to Dataset S16 (folder Fig4_AFDB_v6; the first-version folder Fig3 is
-kept) and describe it in the Dataset S16 README.
-python build_s16_fig4.py <updated_maintext_figure> <SI_2026/datasets/Dataset_S16_source_data_main_text_figures>"""
+"""Add the AFDB v6 version of main-text Fig. 4 to Dataset S11 (folder Fig4_AFDB_v6; the first-version folder Fig3 is
+kept) and describe it in the Dataset S11 README.
+python build_s16_fig4.py <updated_maintext_figure> <SI_2026/datasets/Dataset_S11_source_data_main_text_figures>"""
 import shutil
 import sys
 from pathlib import Path
@@ -12,10 +12,12 @@ R, S16 = Path(sys.argv[1]), Path(sys.argv[2])
 RES = R / "data/fig4_v6_results"
 OUT = S16 / "Fig4_AFDB_v6"
 OUT.mkdir(exist_ok=True)
-shutil.copy2(R / "data/Fig4_v6_source_data.tsv.gz", OUT / "Fig4_v6_source_data.tsv.gz")
-shutil.copy2(R / "statistics/fig4_v6_summary.tsv", OUT / "Fig4_v6_summary.tsv")
-names = {"thermostability": "Thermostability", "thermostability_2025": "Thermostability (Datasets 2 and 3 only)",
-         "mavedb": "MaveDB", "mdcath": "mdCATH"}
+names = {"thermostability": "Thermostability", "mavedb": "MaveDB", "mdcath": "mdCATH"}
+src = pd.read_csv(R / "data/Fig4_v6_source_data.tsv.gz", sep="\t")
+src[src.row.isin(names.values())].to_csv(OUT / "Fig4_v6_source_data.tsv.gz", sep="\t", index=False, compression="gzip",
+                                         float_format="%.6g")
+summ = pd.read_csv(R / "statistics/fig4_v6_summary.tsv", sep="\t")
+summ[summ.row.isin(names.values())].to_csv(OUT / "Fig4_v6_summary.tsv", sep="\t", index=False)
 sel = pd.concat([pd.read_csv(RES / f"{k}_selected.tsv", sep="\t").assign(row=v) for k, v in names.items()])
 sel = sel[["row"] + [c for c in sel.columns if c != "row"]]
 sel.to_csv(OUT / "Fig4_v6_selected_candidates.tsv.gz", sep="\t", index=False, compression="gzip", float_format="%.6g")
@@ -43,9 +45,7 @@ Fig4_AFDB_v6/   main-text Fig. 4 recomputed on the AFDB v6 candidate pool of mai
                                    the 1,841,285 rows of mega-scale Dataset 1 (DNA translated, SAGG linker padding
                                    removed; 1,734,297) with the 3,138 sequences found only in Datasets 2 and 3, and the
                                    Meltome Atlas proteins (40,381)
-                  thermostability (Datasets 2 and 3 only)  the pool of the first version: FireProtDB, mega-scale
-                                   Datasets 2 and 3 (740,697) and Meltome Atlas, 781,273 unique sequences (comparison)
-                  MaveDB           1,170 unique target sequences (export of 14 November 2024)
+                  MaveDB          1,170 unique target sequences (export of 14 November 2024)
                   mdCATH           5,398 domains (ATOM-record sequences of the CATH v4.2.0 S20 non-redundant set)
   Fig4_v6_source_data.tsv.gz  row, round (0, 1, last), candidate_slot (position in candidates of the run), seq_id,
                               nearest_template_distance (x), average_homolog_distance (y; mean distance to the other
@@ -61,4 +61,4 @@ Fig4_AFDB_v6/   main-text Fig. 4 recomputed on the AFDB v6 candidate pool of mai
 if "Fig4_AFDB_v6/   main-text Fig. 4" not in text:
     text = text.rstrip("\n") + "\n" + section
 readme.write_text(text, encoding="utf-8", newline="")
-print("Dataset S16 updated:", sorted(p.name for p in OUT.iterdir()))
+print("Dataset S11 updated:", sorted(p.name for p in OUT.iterdir()))

@@ -12,7 +12,7 @@ dup = o.groupby(["Source", "db_accession", "organism_scientific"]).size().rename
 r = dup[dup.n > 1]
 print("repeated alignments", len(r), "proteins", r.db_accession.nunique(), r.organism_scientific.value_counts().to_dict(),
       "extra rows", int((r.n - 1).sum()), "max repeats", int(r.n.max()))
-m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S10_alignment_depth/merged_neff.parquet", columns=["db_accession", "length"])
+m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S5_alignment_depth/merged_neff.parquet", columns=["db_accession", "length"])
 p = pc.groupby(["Source", "db_accession"]).agg(neff=("Neff", "first"), nl=("Neff/len", "first"), pl=("plddt", "median")).reset_index()
 p["qlen"] = p.neff / p.nl
 p = p.merge(m.drop_duplicates("db_accession"), on="db_accession")

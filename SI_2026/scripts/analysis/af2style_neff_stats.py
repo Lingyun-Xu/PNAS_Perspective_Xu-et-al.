@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tables S11-S14, S25 and S26 of the concise PNAS SI with AF2-style Neff added: the tests of stats_server.py on
-log10(AF2-style_Neff + 1) from Dataset S10, by group and plant proteome (organisms from Dataset S17; proteome entries, not
+log10(AF2-style_Neff + 1) from Dataset S5, by group and plant proteome (organisms from Dataset S12; proteome entries, not
 the Swiss-Prot entries of the same species). The new rows go after those of Neff in group_tests.tsv, among_plant_dunn.tsv and correlation_tests.tsv; existing rows are not changed.
 First recomputes the Neff rows with the same code and stops unless they reproduce the existing ones.
 Also writes af2style_neff_by_group.tsv (n, medians and Spearman rho with global pLDDT, all proteins and by group).
@@ -18,9 +18,9 @@ import stats_server as sv  # noqa: E402
 D, ST = Path(sys.argv[1]), Path(sys.argv[2])
 LABEL, CORR = "log10 AF2-style Neff", "pLDDT vs log10 AF2-style Neff"
 AFTER, CORR_AFTER = "log10 Neff (OpenProteinSet)", "pLDDT vs log10 Neff"
-m = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["db_accession", "tax_group7", "plddt_global", "source", "neff", "AF2-style_Neff"])
-org = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+org = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                       columns=["db_accession", "organism_scientific"]).drop_duplicates("db_accession")
 m["tax_group7"] = sv.norm_group(m.tax_group7.astype(str))
 m["organism"] = m.db_accession.map(org.set_index("db_accession").organism_scientific)

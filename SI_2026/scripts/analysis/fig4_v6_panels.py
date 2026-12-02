@@ -29,7 +29,7 @@ ROWS = [("thermostability", "Thermostability", "Nearest Thermostability Template
         ("mavedb", "MaveDB", "Nearest Function Template Distance", 40, 50, "FGHIJ"),
         ("mdcath", "mdCATH", "Nearest Dynamic Template Distance", 20, 500, "KLMNO")]
 YLABEL = "Homologs Distance"
-UNIQUE = {"thermostability": 1778010, "thermostability_2025": 781273, "mavedb": 1170, "mdcath": 5398}   # sequences
+UNIQUE = {"thermostability": 1778010, "mavedb": 1170, "mdcath": 5398}   # sequences
 # (the thermostability pools hold 47 repeated sequences, shared between FireProtDB, Meltome Atlas and mega-scale)
 
 
@@ -82,14 +82,11 @@ def main():
     rows, src = [], []
     fig_o, axes = plt.subplots(3, 5, figsize=(26, 14), dpi=150)
     todo = list(enumerate(ROWS))
-    if (RES / "thermostability_2025_states.npz").exists():    # comparison: the thermostability pool of the first version
-        todo.append((0, ("thermostability_2025", "Thermostability (Datasets 2 and 3 only)", ROWS[0][2], 20, 500,
-                         "ABCDE")))
     for i, (tag, name, xlabel, R, per, letters) in todo:
         if not (RES / f"{tag}_states.npz").exists():
             print("no results yet for", tag)
             continue
-        out_dir = OUT / "thermostability_pool_first_version" if tag == "thermostability_2025" else OUT
+        out_dir = OUT
         out_dir.mkdir(parents=True, exist_ok=True)
         z = np.load(RES / f"{tag}_states.npz")
         summ = json.loads((RES / f"summary_{tag}.json").read_text())

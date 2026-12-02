@@ -6,9 +6,9 @@ each script are placeholders for the folders of the original analysis (`/path/to
 `/path/to/server_data`, `/path/to/cluster`, `/path/to/scratch`); set them to the local folders to run a script. The
 scripts of a folder import each other by name, so keep each folder together.
 
-Figure, table and section numbers below are those of the current SI. Some script names and the folders of Dataset S17
+Figure, table and section numbers below are those of the current SI. Some script names and the folders of Dataset S12
 keep the numbering of the first SI version (for example `figS13_average_homolog_distance.py` draws Fig. S11 from folder
-FigS13); `datasets/Dataset_S17_source_data_SI_figures/README.txt` maps every folder to the current figures.
+FigS13); `datasets/Dataset_S12_source_data_SI_figures/README.txt` maps every folder to the current figures.
 
 Some scripts import modules of the original pipelines that are not in this repository: `stats_server`,
 `plot_merged_7groups`, `plot_plddt_density`, `plot_precise_esm`, `plot_published_suite`, `plot_template_distances`,
@@ -28,14 +28,18 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `two_peaks_server.py` | column coverage of the alignments, and the three OpenProteinSet alignments of the same PDB chains (used by neff_two_peaks.py) |
 | `neff_two_peaks.py` | why Neff and AF2-style Neff have two peaks (SI Section 1); tables in `statistics/neff_two_peaks/` |
 | `maintext_fig1_species_tests.py` | Kruskal-Wallis and Dunn's tests of main-text Fig. 1 (four plant proteomes versus *E. coli*, *S. cerevisiae* and *H. sapiens*: closest-template distance, AF2-style Neff per residue, global pLDDT); table in `statistics/main_text_fig1/` |
-| `figS11_S13_candidate_pool.py` | Fig. S10 (candidate pool and selection rounds; option `s10ai` draws the combined figure) and the 3,800-comparison figure of the first SI version, now main-text Fig. 3, from Dataset S17 (folders FigS11-FigS13) |
-| `figS12_umap_diversity.py` | Fig. S12: HDBSCAN maps of pdb3825 and sel3800 (A, B) and their joint UMAP coloured by the distance to the nearest other protein (C, D), from Dataset S17 (folder FigS14). Uses redraw_hdbscan_maps.py |
+| `figS11_S13_candidate_pool.py` | Fig. S10 (candidate pool and selection rounds; option `s10ai` draws the combined figure) and the 3,800-comparison figure of the first SI version, now main-text Fig. 3, from Dataset S12 (folders FigS11-FigS13) |
+| `figS13_average_homolog_distance.py` | Fig. S11, change of the average homolog distance when the proteins of sel3800 leave the candidate pool (Dataset S12, folder FigS13) |
+| `figS12_umap_diversity.py` | Fig. S12: HDBSCAN maps of pdb3825 and sel3800 (A, B) and their joint UMAP coloured by the distance to the nearest other protein (C, D), from Dataset S12 (folder FigS14). Uses redraw_hdbscan_maps.py |
 | `redraw_hdbscan_maps.py` | HDBSCAN-on-UMAP maps of Fig. S12 from the saved cluster tables (used by figS12_umap_diversity.py and si_pnas_local.py) |
-| `figS15_S18_search_density.py` | Figs. S13-S16 (HHsearch and Foldseek top-hit changes) drawn on the workstation from Dataset S17 (folder FigS15_S18); local version of the cluster code in si_pnas_cluster.py |
+| `figS15_S18_search_density.py` | Figs. S13-S16 (HHsearch and Foldseek top-hit changes) drawn on the workstation from Dataset S12 (folder FigS15_S18); local version of the cluster code in si_pnas_cluster.py |
+| `set2_selection_states.py` | sel3800, the selection against the baseline template pool (38 rounds of 100), with the states of the rounds (cluster). Needs compute_distances, plant_library_distances and select_plants (not included) |
+| `set2_compare_sets.py` | sel3800 versus the plant proteins solved in 2021-2026 and random plant proteins (Dataset S10; Table S33, Fig. S19) |
+| `embedding_distances.py` | Euclidean distances between ESM-2 mean embeddings (used by fig4_v6_selection.py) |
 | `nolabel_hook.py` | re-exports the figures of a plotting script as label-free panels |
 | `exact_p.py` | exact p values of correlation tests that underflow double precision (used by fig1_stats.py and si_pnas_cluster.py) |
 | `fig1_stats.py` | statistics of main-text Fig. 1b and 1h-k of the first version, with the code of the 2024 notebook |
-| `fig1hk_v6.py` | main-text Fig. 1h-k recomputed on the revision alignments (Dataset S10) |
+| `fig1hk_v6.py` | main-text Fig. 1h-k recomputed on the revision alignments (Dataset S5) |
 | `orig_fig1b_why.py` | why the correlation of the original Fig. 1b was weak |
 | `fig2d_counts.py` | main-text Fig. 2d counts rebuilt from the organism table |
 | `conservation_compare.py` | conservation and gene age, plants versus the other groups |
@@ -43,52 +47,44 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `disorder_template_analysis.py` | disorder versus template distance as explanations of low pLDDT |
 | `dtemplate_stats.py` | template-distance statistics (Figs. S5 and S6 and their tables). Needs stats_server |
 | `dtemplate_stats_now.py` | the template-distance tables with the September 2026 PDB. Needs stats_server |
-| `esm_stats_92385.py` | ESMFold statistics on all 92,385 proteins of Dataset S11. Needs stats_server |
-| `esm_corr_92385.py` | ESMFold correlations by group and plant proteome (Dataset S11). Needs stats_server |
+| `esm_stats_92385.py` | ESMFold statistics on all 92,385 proteins of Dataset S6. Needs stats_server |
+| `esm_corr_92385.py` | ESMFold correlations by group and plant proteome (Dataset S6). Needs stats_server |
 | `plant_plddt_factors.py` | joint model of what determines the pLDDT of plant proteins |
 | `plddt_gap_decomposition.py` | decomposition of the pLDDT gap between plants and the other groups |
-| `counterfactual_selection.py` | real recent plant PDB structures versus AI-selected plant proteins (cluster; main-text Fig. 3, Table S27). Needs compute_distances, plant_library_distances and select_plants (not included) |
-| `davg_self_excluded.py` | average homolog distance without the candidate's own zero distance, for the candidate pool and for the compared sets (cluster). Needs plant_library_distances, select_plants and family_metrics (not included) |
-| `neighbour_distances.py` | cutoff-free neighbour measures: candidates within each pairwise distance of the added proteins, and the distance from each protein of the compared sets to the nearest other plant sequence (cluster; Section 3, Fig. S19). Needs plant_library_distances, select_plants and family_metrics (not included) |
 
 ## datasets/ (building the SI datasets)
 
 | Script | Purpose |
 |---|---|
-| `build_si_datasets.py` | Datasets S1-S3 (Excel) from the result tables |
-| `build_s16.py` | Dataset S16, source data of the main-text figures (reads PyTorch tensors; needs torch) |
-| `add_af2style_neff.py` | adds AF2-style Neff to Dataset S10 |
-| `add_af2style_neff_other_datasets.py` | adds AF2-style Neff to Datasets S2, S3, S13, S14 and S17 (FigS20) |
-| `s17_prepare.py` | Dataset S17: the round arrays of Fig. S10D-I (folder FigS12) to TSV, and a summary of every table |
-| `s11_s13_source_data.py` | Dataset S17 folders FigS11-FigS13 |
-| `apply_davg_self_excluded.py` | applies the corrected average homolog distance (the candidate itself not counted) to Dataset S17 (folders FigS11-FigS13 and FigS15_S18) and writes FigS13/davg_change.tsv.gz |
-| `add_nearest_plant.py` | adds the distance to the nearest other plant sequence, and its tests, to Dataset S15 |
+| `build_s16.py` | Dataset S11, source data of the main-text figures (reads PyTorch tensors; needs torch) |
+| `add_af2style_neff.py` | adds AF2-style Neff to Dataset S5 |
+| `add_af2style_neff_other_datasets.py` | adds AF2-style Neff to the selection, homolog-class and gene-age datasets and FigS20 (Datasets S1, S8, S9 and S12) |
+| `s17_prepare.py` | Dataset S12: the round arrays of Fig. S10D-I (folder FigS12) to TSV, and a summary of every table |
+| `set2_build_dataset_s2.py` | Dataset S1 (Excel), the 3,800 proteins of sel3800 |
+| `set2_genera_ages.py` | gene ages of sel3800 (Dataset S12, folder FigS20) |
+| `set2_s17_selection_files.py` | Dataset S12 folders FigS12 and FigS13 (selection rounds and evaluation distances) |
+| `set2_s17_figS14_files.py` | Dataset S12 folder FigS14 (UMAP-HDBSCAN maps and diversity measures) |
 | `si_datasets_server.py` | per-protein tables behind Figs. S3 and S9 (analysis server). Needs plot_precise_esm and plot_published_suite |
 
 ## checks/ (one-off verifications)
 
 | Script | Purpose |
 |---|---|
-| `cohort_check.py` | HHsearch and Foldseek cohort counts (Figs. S13-S16) |
-| `cohort_check2.py` | Foldseek cohort counts for the selections versus pdb3825 |
-| `cohort_check3.py` | Foldseek proteins with and without hits |
 | `fig1dg_ref.py` | the Fig. 1d-g plant distances of the first version equal round 0 of its Fig. 3b |
 | `fig1hk_source.py` | Jensen-Shannon distances of the original Fig. 1h-k table |
-| `fig2_counts_post.py` | tidies the Fig. 2 plotted-count table of Dataset S16 |
+| `fig2_counts_post.py` | tidies the Fig. 2 plotted-count table of Dataset S11 |
 | `fig2_counts_post2.py` | second tidy step of the Fig. 2 plotted-count table |
 | `fig2b_check.py` | Fig. 2b counts versus the printed percentages |
 | `genera_verify.py` | recomputes the gene-age numbers before their use in the SI |
-| `genera_verify2.py` | further gene-age checks (published maps, selection composition) |
 | `jsd_grid.py` | Jensen-Shannon distance of Fig. 1h-k on the v6 alignments |
 | `md_units.py` | units of the mdCATH table (Fig. 2e) |
 | `mega_impact.py` | how Fig. 2c changes if all mega-scale rows are counted |
 | `nb_stats_cells.py` | lists the statistics cells of the 2024 notebook |
 | `orig_fig1b_check.py` | per-protein correlations of the original Fig. 1b table |
-| `panel_n.py` | homolog-class counts (Dataset S13) |
-| `reg_check.py` | AIUPred regressions of Dataset S12 |
-| `s11_s13_harmonize_check.py` | checks before redrawing Figs. S10 and S11 on the selection's definitions |
+| `panel_n.py` | homolog-class counts (Dataset S8) |
+| `reg_check.py` | AIUPred regressions of Dataset S7 |
 | `stats_compare.py` | compares recomputed and earlier statistics tables |
-| `t11_check.py` | alignment-depth correlations by group (Dataset S10) |
+| `t11_check.py` | alignment-depth correlations by group (Dataset S5) |
 | `t11_check4.py` | Neff and Neff per residue correlations of plant proteins |
 | `v4_plant_gap.py` | sequence lengths of the AFDB v4 plant proteins |
 | `v4_unique_check.py` | unique sequences per species in AFDB v4 |

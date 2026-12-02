@@ -1,4 +1,4 @@
-"""Dataset S17 (source data of SI figures): convert the Fig. S12 round arrays to one TSV, and print the shape and
+"""Dataset S12 (source data of SI figures): convert the Fig. S12 round arrays to one TSV, and print the shape and
 columns of every table in the folder (for the README)."""
 import json
 import shutil
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-D = Path("/path/to/project/SI_2026/datasets/Dataset_S17_source_data_SI_figures")
+D = Path("/path/to/project/SI_2026/datasets/Dataset_S12_source_data_SI_figures")
 
 raw = D / "FigS12" / "raw"
 if raw.exists():

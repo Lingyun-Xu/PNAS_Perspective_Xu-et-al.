@@ -47,12 +47,12 @@ def dunn_vs_first(groups):
     return out
 
 
-m = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["db_accession", "plddt_global", "AF2-style_Neff", "query_length"])
-t = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+t = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                     columns=["db_accession", "n_templates", "d_template_min"])
 t = t[(t.n_templates.fillna(0) > 0) & np.isfinite(t.d_template_min)]
-p = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet", columns=["db_accession", "proteome"])
+p = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet", columns=["db_accession", "proteome"])
 p = p.dropna(subset=["proteome"]).drop_duplicates("db_accession")
 lab = pd.Series(np.nan, index=p.index, dtype=object)
 for sp, suffixes in SPECIES.items():

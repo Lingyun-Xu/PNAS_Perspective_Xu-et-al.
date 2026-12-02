@@ -1,6 +1,6 @@
 """Main-text Fig. 1h-k (Neff/len of plants vs human, yeast, E. coli; KDE + Jensen-Shannon distance) recomputed on the
-revision alignments (Dataset S10), next to the original 34,921-row table with the same code; plus the assignment counts
-of Dataset S10 (for the SI methods)."""
+revision alignments (Dataset S5), next to the original 34,921-row table with the same code; plus the assignment counts
+of Dataset S5 (for the SI methods)."""
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import jensenshannon
@@ -31,8 +31,8 @@ lab = o["organism_scientific"].map(lambda s: "HUMAN" if s.startswith("Homo") els
 report("original 34,921 rows (as in Fig. 1h-k)", {g: o.loc[lab == g, "Neff/len"].to_numpy() for g in ("PLANT", "HUMAN", "YEAST", "ECOLI")})
 
 # revision: one row per protein of the same seven proteomes
-m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S10_alignment_depth/merged_neff.parquet")
-v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S6_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet", columns=["db_accession", "proteome_tar"])
+m = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S5_alignment_depth/merged_neff.parquet")
+v6 = pd.read_parquet(f"{B}/SI_2026/datasets/Dataset_S3_AFDB_v6_47_proteomes/AF2_48_proteomes_v6.parquet", columns=["db_accession", "proteome_tar"])
 v6["code"] = v6["proteome_tar"].str.extract(r"^UP\d+_\d+_([A-Z0-9]+)_v6")[0]
 code = {"ARATH": "PLANT", "ORYSJ": "PLANT", "MAIZE": "PLANT", "SOYBN": "PLANT", "HUMAN": "HUMAN", "YEAST": "YEAST", "ECOLI": "ECOLI"}
 v7 = v6[v6["code"].isin(code)].drop_duplicates("db_accession")
@@ -42,8 +42,8 @@ r["grp"] = r["code"].map(code)
 report("revision, one row per protein, same seven proteomes", {g: r.loc[r.grp == g, "neff_per_len"].to_numpy() for g in ("PLANT", "HUMAN", "YEAST", "ECOLI")})
 print("  rho(Neff/len, pLDDT) seven proteomes: %.3f" % spearmanr(r.neff_per_len, r.plddt_global)[0])
 
-# Dataset S10 assignment counts (for the SI methods)
-print("\n== Dataset S10 assignment")
+# Dataset S5 assignment counts (for the SI methods)
+print("\n== Dataset S5 assignment")
 print("proteins", len(m), "| with Neff", int(np.isfinite(m["neff"]).sum()))
 print(m["how"].value_counts(dropna=False).to_dict())
 pl = m[m["tax_group7"] == "Viridiplantae"]

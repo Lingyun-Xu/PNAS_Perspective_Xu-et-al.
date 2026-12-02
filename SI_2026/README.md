@@ -1,14 +1,14 @@
 # Data and code: PNAS manuscript 2026-25352
 
 Datasets, Python scripts and statistics tables of the Supporting Information of PNAS manuscript 2026-25352: the datasets
-of the SI (Datasets S1-S17), the Python scripts that built them, drew the SI figures and computed the SI statistics,
+of the SI (Datasets S1-S12), the Python scripts that built them, drew the SI figures and computed the SI statistics,
 and the resulting statistics tables.
 
 ## Contents
 
 ```
-datasets/     Datasets S1-S17, numbered as in the SI; datasets/README.txt describes every file and its columns,
-              Dataset_S16_* and Dataset_S17_* have their own README.txt (source data of the main-text and SI figures)
+datasets/     Datasets S1-S12, numbered as in the SI; datasets/README.txt describes every file and its columns,
+              Dataset_S11_* and Dataset_S12_* have their own README.txt (source data of the main-text and SI figures)
 scripts/      analysis/ (figures and statistics), datasets/ (building the datasets), checks/ (verifications);
               scripts/README.md lists every script
 statistics/   statistics tables behind the SI (tab-separated); main_text_fig1/ holds those of main-text Fig. 1
@@ -16,7 +16,7 @@ statistics/   statistics tables behind the SI (tab-separated); main_text_fig1/ h
 
 ## Large files
 
-The 7 dataset files of 50 MB or more (about 1.5 GB) are in the Zenodo record https://doi.org/10.5281/zenodo.23925266, not here;
+The 4 dataset files of 50 MB or more (about 1.3 GB) are in the Zenodo record https://doi.org/10.5281/zenodo.23925266, not here;
 `datasets/LARGE_FILES_ON_ZENODO.md` lists them with their MD5 sums and where they belong.
 
 ## Environment

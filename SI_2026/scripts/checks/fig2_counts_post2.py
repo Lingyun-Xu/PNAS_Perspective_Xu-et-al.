@@ -1,5 +1,5 @@
 import pandas as pd
-p = "/path/to/project/SI_2026/datasets/Dataset_S16_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv"
+p = "/path/to/project/SI_2026/datasets/Dataset_S11_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv"
 c = pd.read_csv(p, sep="\t", keep_default_na=False)
 c["group"] = c.group.replace({"others": "Others", "other mammalia": "Other Mammalia"})
 c = c.groupby(["panel", "unit", "group"], sort=False, as_index=False)["count"].sum()

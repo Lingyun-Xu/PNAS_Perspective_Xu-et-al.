@@ -1,0 +1,5 @@
+search	comparison	searched_cohort	hit_before	hit_after	new_coverage	new_coverage_top_added	new_coverage_median_query_plddt	distinct_selected_models	selected_model_median_plddt
+HHsearch	sel3800	23974	15413	16925	1520	1513.0	55.704999923706055	862.0	43.93000030517578
+HHsearch	pdb3825	23974	15413	15606	245		57.790000915527344		
+Foldseek	sel3800	178698	92492	95950	7843	7688.0	68.04000091552734	939.0	53.88999938964844
+Foldseek	pdb3825	178698	92492	93523	2498		73.20999908447266		

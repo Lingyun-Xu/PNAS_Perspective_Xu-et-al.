@@ -1,0 +1,123 @@
+subset	measure	AI set	reference	n_AI	n_ref	AI median	ref median	Cliff's delta (AI vs ref)	p	difference (pp)
+all proteins	Disordered fraction (AIUPred > 0.5)	sel3800	pdb3825_full	3733	2644	0.5920398	0.21802945657694256	0.4762178557924517	3.536929638996847e-231	
+all proteins	Mean AIUPred score	sel3800	pdb3825_full	3733	2644	0.5824408	0.3047228455543518	0.526410397837823	9.774637630311468e-282	
+all proteins	Longest disordered region (residues)	sel3800	pdb3825_full	3733	2644	71.0	38.0	0.3135793002914271	2.7116574538313724e-101	
+all proteins	Length (residues)	sel3800	pdb3825_full	3800	2644	176.5	266.0	-0.27926367545186714	2.6234793495892186e-81	
+all proteins	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	pdb3825_full	3800	2644	0.0	16.0	-0.7537578628871726	0.0	
+all proteins	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	pdb3825_full	3800	2644	1.0	17.0	-0.6411069750776336	0.0	
+all proteins	Plant homologs >= 40% identity	sel3800	pdb3825_full	3800	2644	0.0	12.0	-0.7419907038776973	0.0	
+all proteins	Homologs in Arabidopsis/rice/maize/soybean	sel3800	pdb3825_full	3800	2644	0.0	11.0	-0.706900429970539	0.0	
+all proteins	Plant proteins within ESM-2 distance 1.5	sel3800	pdb3825_full	3800	1117	1.0	32.0	-0.7326094331621353	0.0	
+all proteins	Distance to the nearest other plant sequence	sel3800	pdb3825_full	3800	1117	1.462575078010559	0.4308666288852691	0.865864156811007	0.0	
+all proteins	Mean distance to all other plant sequences	sel3800	pdb3825_full	3800	1117	4.14893364906311	3.7397074699401855	0.4161400367525798	1.6228346320538394e-99	
+all proteins	Average homolog distance	sel3800	pdb3825_full	3800	1117	4.148911237716675	3.739686965942383	0.41613980115911975	1.6232475508155669e-99	
+all proteins	UniProt annotation score	sel3800	pdb3825_full	3800	2644	1.0	2.0	-0.6729553507444861	0.0	
+all proteins	AFDB v6 global pLDDT	sel3800	pdb3825_full	3800	1117	44.03499984741211	85.44000244140625	-0.98325943551807	0.0	
+all proteins	Uncharacterized (UniProt)	sel3800	pdb3825_full	3800	2644	29.131578947368418	7.980332829046899		1.5639475173111898e-104	21.15124611832152
+all proteins	Poorly characterized	sel3800	pdb3825_full	3800	2644	64.42105263157895	8.963691376701966		0.0	55.45736125487698
+all proteins	Has InterPro entry	sel3800	pdb3825_full	3800	2644	42.078947368421055	96.36913767019666		0.0	-54.290190301775624
+all proteins	Has function comment	sel3800	pdb3825_full	3800	2644	3.9473684210526314	50.18910741301059		0.0	-46.24173899195796
+all proteins	Swiss-Prot reviewed	sel3800	pdb3825_full	3800	2644	3.8421052631578947	38.842662632375195		5.940210843274503e-294	-35.0005573692173
+all proteins	Has >= 1 Pfam domain	sel3800	pdb3825_full	3800	2644	31.36842105263158	93.6838124054463		0.0	-62.31539135281472
+all proteins	Has DUF domain	sel3800	pdb3825_full	3800	2644	3.236842105263158	0.7564296520423601		1.6024723838006721e-12	2.480412453220798
+all proteins	Has disordered region >= 30 residues	sel3800	pdb3825_full	3733	2644	77.79266005893383	62.21633888048411		2.3124648163032786e-41	15.576321178449726
+all proteins	Gene age: homologs across all life	sel3800	pdb3825_full	3569	2640	19.75343233398711	87.80303030303031		0.0	-68.04959796904319
+all proteins	Gene age: plant-restricted (kingdom or family/genus)	sel3800	pdb3825_full	3569	2640	74.75483328663492	8.522727272727272		0.0	66.23210601390764
+all proteins	Gene age: family or genus only	sel3800	pdb3825_full	3569	2640	31.32530120481928	0.5681818181818182		6.025709866692561e-279	30.75711938663746
+all proteins	Disordered fraction (AIUPred > 0.5)	sel3800	pdb3825_construct	3733	3825	0.5920398	0.1569965870307167	0.5088079642965322	0.0	
+all proteins	Mean AIUPred score	sel3800	pdb3825_construct	3733	3825	0.5824408	0.266855388879776	0.5628581683588696	0.0	
+all proteins	Longest disordered region (residues)	sel3800	pdb3825_construct	3733	3825	71.0	27.0	0.48614011405079927	2.939249203803219e-293	
+all proteins	Length (residues)	sel3800	pdb3825_construct	3800	3825	176.5	229.0	-0.1418113519091847	7.904871463092138e-27	
+all proteins	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	pdb3825_construct	3800	3825	0.0	16.0	-0.6708555211558307	0.0	
+all proteins	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	pdb3825_construct	3800	3825	1.0	19.0	-0.6229273477812178	0.0	
+all proteins	Plant homologs >= 40% identity	sel3800	pdb3825_construct	3800	3825	0.0	11.0	-0.660868180254558	0.0	
+all proteins	Homologs in Arabidopsis/rice/maize/soybean	sel3800	pdb3825_construct	3800	3825	0.0	10.0	-0.6168012383900929	0.0	
+all proteins	Plant proteins within ESM-2 distance 1.5	sel3800	pdb3825_construct	3800	3825	1.0	15.0	-0.4949783969728242	0.0	
+all proteins	Distance to the nearest other plant sequence	sel3800	pdb3825_construct	3800	3825	1.462575078010559	0.7119709849357605	0.5565750257997937	0.0	
+all proteins	Mean distance to all other plant sequences	sel3800	pdb3825_construct	3800	3825	4.14893364906311	3.8490757942199703	0.2727323013415892	1.6991157943587326e-94	
+all proteins	Average homolog distance	sel3800	pdb3825_construct	3800	3825	4.148911237716675	3.8490757942199703	0.27271406948744414	1.7482329466996066e-94	
+all proteins	AFDB v6 global pLDDT	sel3800	pdb3825_construct	3800	1660	44.03499984741211	84.9800033569336	-0.9851496512365251	0.0	
+all proteins	Has >= 1 Pfam domain	sel3800	pdb3825_construct	3800	3825	31.36842105263158	89.43790849673202		0.0	-58.069487444100446
+all proteins	Has DUF domain	sel3800	pdb3825_construct	3800	3825	3.236842105263158	0.5490196078431373		2.270007763488391e-19	2.687822497420021
+all proteins	Has disordered region >= 30 residues	sel3800	pdb3825_construct	3733	3825	77.79266005893383	45.54248366013071		7.630783318889104e-187	32.25017639880312
+all proteins	Length (residues)	sel3800	random_matched	3800	3797	176.5	284.0	-0.27280505385137854	3.306145399486078e-94	
+all proteins	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	random_matched	3800	3797	0.0	10.0	-0.5924173516488086	0.0	
+all proteins	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	random_matched	3800	3797	1.0	14.0	-0.543583784982604	0.0	
+all proteins	Plant homologs >= 40% identity	sel3800	random_matched	3800	3797	0.0	5.0	-0.5769746198522379	0.0	
+all proteins	Homologs in Arabidopsis/rice/maize/soybean	sel3800	random_matched	3800	3797	0.0	9.0	-0.5926875095296841	0.0	
+all proteins	Plant proteins within ESM-2 distance 1.5	sel3800	random_matched	3800	3797	1.0	30.0	-0.6560856216126305	0.0	
+all proteins	Distance to the nearest other plant sequence	sel3800	random_matched	3800	3797	1.462575078010559	0.6853771209716797	0.692853291379621	0.0	
+all proteins	Mean distance to all other plant sequences	sel3800	random_matched	3800	3797	4.14893364906311	3.774397850036621	0.30641261106413653	2.4463419651980827e-118	
+all proteins	Average homolog distance	sel3800	random_matched	3800	3797	4.148911237716675	3.77437686920166	0.30641268037092995	2.4460455080743885e-118	
+all proteins	AFDB v6 global pLDDT	sel3800	random_matched	3800	3797	44.03499984741211	74.62999725341797	-0.8483843200310495	0.0	
+all proteins	Length (residues)	sel3800	random_pool	3800	3800	176.5	297.5	-0.30002292243767315	1.4009010368273817e-113	
+all proteins	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	random_pool	3800	3800	0.0	14.0	-0.655042728531856	0.0	
+all proteins	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	random_pool	3800	3800	1.0	19.0	-0.6046307479224377	0.0	
+all proteins	Plant homologs >= 40% identity	sel3800	random_pool	3800	3800	0.0	7.0	-0.6418477146814404	0.0	
+all proteins	Homologs in Arabidopsis/rice/maize/soybean	sel3800	random_pool	3800	3800	0.0	11.0	-0.6437231301939058	0.0	
+all proteins	Plant proteins within ESM-2 distance 1.5	sel3800	random_pool	3800	3800	1.0	33.0	-0.6701175900277008	0.0	
+all proteins	Distance to the nearest other plant sequence	sel3800	random_pool	3800	3800	1.462575078010559	0.6021661758422852	0.7235742382271468	0.0	
+all proteins	Mean distance to all other plant sequences	sel3800	random_pool	3800	3800	4.14893364906311	3.7444703578948975	0.34885851800554013	7.327603273857233e-153	
+all proteins	Average homolog distance	sel3800	random_pool	3800	3800	4.148911237716675	3.7444498538970947	0.34885893351800545	7.321543519932624e-153	
+all proteins	AFDB v6 global pLDDT	sel3800	random_pool	3800	3800	44.03499984741211	76.8650016784668	-0.8831124653739613	0.0	
+Arabidopsis/rice/maize/soybean	Disordered fraction (AIUPred > 0.5)	sel3800	pdb3825_full	3733	876	0.5920398	0.18394199785177226	0.5285593014053358	1.602541487755105e-131	
+Arabidopsis/rice/maize/soybean	Mean AIUPred score	sel3800	pdb3825_full	3733	876	0.5824408	0.2580789029598236	0.576028070020929	1.4065326357646084e-155	
+Arabidopsis/rice/maize/soybean	Longest disordered region (residues)	sel3800	pdb3825_full	3733	876	71.0	42.0	0.2754407499691143	5.432198953674059e-37	
+Arabidopsis/rice/maize/soybean	Length (residues)	sel3800	pdb3825_full	3736	876	176.0	349.0	-0.41591927977080945	4.6390940265488533e-82	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	pdb3825_full	3736	876	0.0	17.0	-0.870083013111965	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	pdb3825_full	3736	876	1.0	19.0	-0.7469756191761266	7.549274914911915e-276	
+Arabidopsis/rice/maize/soybean	Plant homologs >= 40% identity	sel3800	pdb3825_full	3736	876	0.0	13.0	-0.8846576686906613	0.0	
+Arabidopsis/rice/maize/soybean	Homologs in Arabidopsis/rice/maize/soybean	sel3800	pdb3825_full	3736	876	0.0	13.0	-0.8457244947346807	0.0	
+Arabidopsis/rice/maize/soybean	Plant proteins within ESM-2 distance 1.5	sel3800	pdb3825_full	3736	820	1.0	27.0	-0.7385869849062516	1.7277145639655146e-255	
+Arabidopsis/rice/maize/soybean	Distance to the nearest other plant sequence	sel3800	pdb3825_full	3736	820	1.4631330966949463	0.42661346495151514	0.9023792891836842	0.0	
+Arabidopsis/rice/maize/soybean	Mean distance to all other plant sequences	sel3800	pdb3825_full	3736	820	4.146945953369141	3.711285710334778	0.4380118295294302	3.854083801612328e-86	
+Arabidopsis/rice/maize/soybean	Average homolog distance	sel3800	pdb3825_full	3736	820	4.146923065185547	3.7112656831741333	0.43801150310753645	3.855198117362169e-86	
+Arabidopsis/rice/maize/soybean	UniProt annotation score	sel3800	pdb3825_full	3736	876	1.0	4.0	-0.8806646793386329	0.0	
+Arabidopsis/rice/maize/soybean	AFDB v6 global pLDDT	sel3800	pdb3825_full	3736	820	43.92499923706055	84.13000106811523	-0.979982503786494	0.0	
+Arabidopsis/rice/maize/soybean	Uncharacterized (UniProt)	sel3800	pdb3825_full	3736	876	29.49678800856531	2.6255707762557075		7.275133110096245e-84	26.8712172323096
+Arabidopsis/rice/maize/soybean	Poorly characterized	sel3800	pdb3825_full	3736	876	65.17665952890792	3.1963470319634704		6.277347320609903e-283	61.98031249694444
+Arabidopsis/rice/maize/soybean	Has InterPro entry	sel3800	pdb3825_full	3736	876	41.6220556745182	98.97260273972603		1.1210765247807097e-263	-57.35054706520783
+Arabidopsis/rice/maize/soybean	Has function comment	sel3800	pdb3825_full	3736	876	3.1316916488222697	73.74429223744292		0.0	-70.61260058862065
+Arabidopsis/rice/maize/soybean	Swiss-Prot reviewed	sel3800	pdb3825_full	3736	876	2.194860813704497	81.39269406392694		0.0	-79.19783325022244
+Arabidopsis/rice/maize/soybean	Has >= 1 Pfam domain	sel3800	pdb3825_full	3736	876	30.861884368308353	97.03196347031964		3.27323e-319	-66.17007910201129
+Arabidopsis/rice/maize/soybean	Has DUF domain	sel3800	pdb3825_full	3736	876	3.292291220556745	0.91324200913242		3.5918060387514166e-05	2.379049211424325
+Arabidopsis/rice/maize/soybean	Has disordered region >= 30 residues	sel3800	pdb3825_full	3733	876	77.79266005893383	65.29680365296804		6.573711360831641e-14	12.4958564059658
+Arabidopsis/rice/maize/soybean	Gene age: homologs across all life	sel3800	pdb3825_full	3505	876	19.315263908701855	88.58447488584474		0.0	-69.26921097714289
+Arabidopsis/rice/maize/soybean	Gene age: plant-restricted (kingdom or family/genus)	sel3800	pdb3825_full	3505	876	75.12125534950071	5.93607305936073		0.0	69.18518229013999
+Arabidopsis/rice/maize/soybean	Gene age: family or genus only	sel3800	pdb3825_full	3505	876	31.35520684736091	0.3424657534246575		5.385674052450412e-119	31.012741093936253
+Arabidopsis/rice/maize/soybean	Disordered fraction (AIUPred > 0.5)	sel3800	pdb3825_construct	3733	1277	0.5920398	0.1122244488977955	0.6256348539901377	2.7913753979049145e-245	
+Arabidopsis/rice/maize/soybean	Mean AIUPred score	sel3800	pdb3825_construct	3733	1277	0.5824408	0.2128570526838302	0.6780761902404449	2.5142391657435043e-287	
+Arabidopsis/rice/maize/soybean	Longest disordered region (residues)	sel3800	pdb3825_construct	3733	1277	71.0	25.0	0.5279719641597376	4.813605739862138e-175	
+Arabidopsis/rice/maize/soybean	Length (residues)	sel3800	pdb3825_construct	3736	1277	176.0	302.0	-0.26714738940805793	3.216561548386303e-46	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	pdb3825_construct	3736	1277	0.0	17.0	-0.7467932486975127	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	pdb3825_construct	3736	1277	1.0	24.0	-0.7548255329424055	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs >= 40% identity	sel3800	pdb3825_construct	3736	1277	0.0	11.0	-0.7544608197411291	0.0	
+Arabidopsis/rice/maize/soybean	Homologs in Arabidopsis/rice/maize/soybean	sel3800	pdb3825_construct	3736	1277	0.0	13.0	-0.727216743605781	0.0	
+Arabidopsis/rice/maize/soybean	Plant proteins within ESM-2 distance 1.5	sel3800	pdb3825_construct	3736	1277	1.0	15.0	-0.5261335873190478	3.3008013493160343e-184	
+Arabidopsis/rice/maize/soybean	Distance to the nearest other plant sequence	sel3800	pdb3825_construct	3736	1277	1.4631330966949463	0.5444491505622864	0.6188677876916422	9.552704410920147e-240	
+Arabidopsis/rice/maize/soybean	Mean distance to all other plant sequences	sel3800	pdb3825_construct	3736	1277	4.146945953369141	3.761950731277466	0.3241267005277022	3.4791391959548795e-67	
+Arabidopsis/rice/maize/soybean	Average homolog distance	sel3800	pdb3825_construct	3736	1277	4.146923065185547	3.761950731277466	0.3241118185522478	3.5275353678109254e-67	
+Arabidopsis/rice/maize/soybean	AFDB v6 global pLDDT	sel3800	pdb3825_construct	3736	1187	43.92499923706055	83.0199966430664	-0.9813091593620396	0.0	
+Arabidopsis/rice/maize/soybean	Has >= 1 Pfam domain	sel3800	pdb3825_construct	3736	1277	30.861884368308353	93.65700861393891		0.0	-62.79512424563056
+Arabidopsis/rice/maize/soybean	Has DUF domain	sel3800	pdb3825_construct	3736	1277	3.292291220556745	0.8613938919342208		5.147765526335383e-07	2.430897328622524
+Arabidopsis/rice/maize/soybean	Has disordered region >= 30 residues	sel3800	pdb3825_construct	3733	1277	77.79266005893383	42.75646045418951		1.9883269484742796e-114	35.03619960474433
+Arabidopsis/rice/maize/soybean	Length (residues)	sel3800	random_matched	3736	3736	176.0	285.0	-0.2822687211413689	4.281926375570298e-99	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	random_matched	3736	3736	0.0	10.0	-0.592921998014572	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	random_matched	3736	3736	1.0	14.0	-0.544619541792571	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs >= 40% identity	sel3800	random_matched	3736	3736	0.0	5.0	-0.5755106000302629	0.0	
+Arabidopsis/rice/maize/soybean	Homologs in Arabidopsis/rice/maize/soybean	sel3800	random_matched	3736	3736	0.0	9.0	-0.5920951423501415	0.0	
+Arabidopsis/rice/maize/soybean	Plant proteins within ESM-2 distance 1.5	sel3800	random_matched	3736	3736	1.0	30.0	-0.6566516422194608	0.0	
+Arabidopsis/rice/maize/soybean	Distance to the nearest other plant sequence	sel3800	random_matched	3736	3736	1.4631330966949463	0.6886046528816223	0.6950549001783675	0.0	
+Arabidopsis/rice/maize/soybean	Mean distance to all other plant sequences	sel3800	random_matched	3736	3736	4.146945953369141	3.770503520965576	0.30740775554933997	3.620790053566327e-117	
+Arabidopsis/rice/maize/soybean	Average homolog distance	sel3800	random_matched	3736	3736	4.146923065185547	3.7704824209213257	0.30740775554933997	3.620790095006383e-117	
+Arabidopsis/rice/maize/soybean	AFDB v6 global pLDDT	sel3800	random_matched	3736	3736	43.92499923706055	74.4800033569336	-0.8478725285319296	0.0	
+Arabidopsis/rice/maize/soybean	Length (residues)	sel3800	random_pool	3736	3474	176.0	296.0	-0.31084869985539565	1.7600411291931453e-115	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, both >= 50% covered)	sel3800	random_pool	3736	3474	0.0	11.0	-0.6343332513538935	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs (MMseqs2, query >= 50% covered)	sel3800	random_pool	3736	3474	1.0	16.0	-0.5827912982214776	0.0	
+Arabidopsis/rice/maize/soybean	Plant homologs >= 40% identity	sel3800	random_pool	3736	3474	0.0	6.0	-0.618030437794864	0.0	
+Arabidopsis/rice/maize/soybean	Homologs in Arabidopsis/rice/maize/soybean	sel3800	random_pool	3736	3474	0.0	11.0	-0.6332162814865769	0.0	
+Arabidopsis/rice/maize/soybean	Plant proteins within ESM-2 distance 1.5	sel3800	random_pool	3736	3474	1.0	29.0	-0.6557691797987867	0.0	
+Arabidopsis/rice/maize/soybean	Distance to the nearest other plant sequence	sel3800	random_pool	3736	3474	1.4631330966949463	0.6391583681106567	0.7100028168875181	0.0	
+Arabidopsis/rice/maize/soybean	Mean distance to all other plant sequences	sel3800	random_pool	3736	3474	4.146945953369141	3.727844476699829	0.35441368366291526	1.6133490661869124e-149	
+Arabidopsis/rice/maize/soybean	Average homolog distance	sel3800	random_pool	3736	3474	4.146923065185547	3.7278239727020264	0.35441399185629807	1.6123964051706744e-149	
+Arabidopsis/rice/maize/soybean	AFDB v6 global pLDDT	sel3800	random_pool	3736	3474	43.92499923706055	75.3650016784668	-0.8748272576089864	0.0	

@@ -6,7 +6,7 @@ import pandas as pd
 from scipy import stats
 
 D = "/path/to/project/SI_2026/datasets/"
-s = pd.read_csv(D + "Dataset_S14_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
+s = pd.read_csv(D + "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
 print("rows", len(s), "| sources", s.source.value_counts().to_dict(), "| species", s.proteome.nunique())
 print("age_bin values", s.age_bin.value_counts(dropna=False).to_dict())
 BINS = ["all_life", "eukaryotes", "kingdom_only", "family", "species"]
@@ -48,7 +48,7 @@ for p, sub in s.groupby("proteome", sort=False):
 pd.set_option("display.width", 260)
 print(pd.DataFrame(rows).to_string(index=False))
 
-panel = pd.read_parquet(D + "Dataset_S13_homolog_class/panel_strata.parquet")
+panel = pd.read_parquet(D + "Dataset_S8_homolog_class/panel_strata.parquet")
 print("panel columns:", list(panel.columns)[:12])
 key = "db_accession" if "db_accession" in panel.columns else panel.columns[0]
 bincol = [c for c in panel.columns if "bin" in c or "class" in c or "stratum" in c]

@@ -4,7 +4,7 @@
 alignment's query, the quantity labelled Neff/length in main-text Fig. 1C), for the merged AFDB v6 set (47 proteomes
 and Swiss-Prot). Replaces the 2 x 2 version (s5() of si_pnas_server.py: MSA depth, Neff, AF2-style Neff, Neff per
 residue); same plotting code (colours, opacities, drawing order, marker size, least-squares fit with 95% band), drawn
-from Dataset S10 alone.
+from Dataset S5 alone.
 Usage: python figS4_msa_1x3.py <SI_2026/datasets> <out.png>"""
 import sys
 from pathlib import Path
@@ -64,7 +64,7 @@ def scatter_fit(ax, df, xcol, xlabel, xlim, xticks, title, ylabel=True):
           f"beyond x = {xlim[1]}: {outside}", flush=True)
 
 
-m = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["tax_group7", "plddt_global", "msa_raw_depth", "AF2-style_Neff", "query_length"])
 depth = m[m.msa_raw_depth.notna()].copy()
 af2 = m[m["AF2-style_Neff"].notna()].copy()

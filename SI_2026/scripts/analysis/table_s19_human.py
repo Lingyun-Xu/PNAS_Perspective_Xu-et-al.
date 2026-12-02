@@ -1,5 +1,5 @@
 """Table S19 statistics for the human map binned as in Fig. S8, computed with the definitions of the table and checked
-on the eight GenEra species of Dataset S14; also writes the human rows in the Dataset S14 format.
+on the eight GenEra species of Dataset S9; also writes the human rows in the Dataset S9 format.
 python table_s19_human.py <SI_2026/datasets> <figS8_human_binned.tsv> <out dir>"""
 import sys
 from pathlib import Path
@@ -54,13 +54,13 @@ def row(sub):
             "gap": f"{fmt(g_all)} ({fmt(g_ord)})"}
 
 
-s14 = pd.read_csv(D / "Dataset_S14_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
-print("check on Dataset S14 (Table S19 values: ARATH 26,914; 8.7 (8.3–9.0); −0.45; 11.3 (38.5)):")
+s14 = pd.read_csv(D / "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t")
+print("check on Dataset S9 (Table S19 values: ARATH 26,914; 8.7 (8.3–9.0); −0.45; 11.3 (38.5)):")
 for p in ("ARATH", "ORYSJ", "MOUSE"):
     print(" ", p, row(s14[s14.proteome.eq(p)]))
 
 hum = pd.read_csv(HUMAN, sep="\t")
-m = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["db_accession", "AF2-style_Neff", "tax_group7"])
 hum = hum.merge(m, on="db_accession", how="left")
 print("human rows:", len(hum), "| with AF2-style Neff:", int(hum["AF2-style_Neff"].notna().sum()))

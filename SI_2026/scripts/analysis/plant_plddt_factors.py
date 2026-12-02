@@ -38,13 +38,13 @@ B = 200
 SPECIES = {"Arabidopsis thaliana": "Arabidopsis", "Oryza sativa subsp. japonica": "rice", "Glycine max": "soybean"}
 AGES = ["all_life", "eukaryotes", "kingdom_only", "family", "species"]
 
-dis = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet",
+dis = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet",
                       columns=["db_accession", "organism_scientific", "plddt_global", "frac_disordered",
                                "msa_raw_depth", "length"])
 dis = dis[~dis.db_accession.duplicated(keep=False) & dis.organism_scientific.isin(list(SPECIES))]
-td = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+td = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "in_pdb", "d_template_min", "d_nearest_asof"])
-age = pd.read_csv(D / "Dataset_S14_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t",
+age = pd.read_csv(D / "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t",
                   usecols=["db_accession", "age_bin"]).drop_duplicates("db_accession")
 df = dis.merge(td, on="db_accession", how="inner").merge(age, on="db_accession", how="inner")
 df["species"] = df.organism_scientific.map(SPECIES)

@@ -9,9 +9,9 @@ Tables written to <out>:
   by_alignment.tsv      one row per alignment instead of one row per protein
   rows_per_alignment.tsv, rows_vs_depth.tsv   rows per alignment around 1,000, for all 341,470 alignments
   saturation.tsv, saturation_correlation.tsv   AF2-style Neff and Neff against the AFDB MSA depth of the same proteins
-  homolog_class.tsv     homolog class (Dataset S13) of the proteins below 100, 100-800 and at least 800
+  homolog_class.tsv     homolog class (Dataset S8) of the proteins below 100, 100-800 and at least 800
   length_bands.tsv      peaks by query length: the upper peak of AF2-style Neff stays, that of Neff per residue moves
-  original_data.tsv     the data of the original Fig. 1h-k (Dataset S16), PDB-chain folders and UniClust30 alignments
+  original_data.tsv     the data of the original Fig. 1h-k (Dataset S11), PDB-chain folders and UniClust30 alignments
   same_proteins.tsv     the proteins of the original analysis with the revision alignments, against all proteins
   same_chains.tsv, same_chains_rows.tsv   the three OpenProteinSet alignments of the same PDB chains (from two_peaks_server.py)
 Figure: two_peaks_diagnostics.png
@@ -61,8 +61,8 @@ def prom_of(measure):
     return 0.01 if measure == "neff_per_len" else 0.03
 
 
-m = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet")
-acc = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet", columns=["db_accession", "proteome"]).dropna().drop_duplicates("db_accession")
+m = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet")
+acc = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet", columns=["db_accession", "proteome"]).dropna().drop_duplicates("db_accession")
 acc["species"] = acc.proteome.map(SPECIES)
 s = m[m.source.eq("proteome")].merge(acc.dropna(subset=["species"])[["db_accession", "species"]], on="db_accession")
 s = s[s.neff.notna()]
@@ -111,7 +111,7 @@ pd.DataFrame(rows).to_csv(OUT / "saturation_correlation.tsv", sep="\t", index=Fa
 print(rows, flush=True)
 
 # ---------------------------------------------------------------- homolog class
-p = pd.read_parquet(D / "Dataset_S13_homolog_class/panel_strata.parquet", columns=["db_accession", "panel_bin"]).drop_duplicates("db_accession")
+p = pd.read_parquet(D / "Dataset_S8_homolog_class/panel_strata.parquet", columns=["db_accession", "panel_bin"]).drop_duplicates("db_accession")
 c = s.merge(p, on="db_accession")
 c["band"] = pd.cut(c[COL], [-1, 100, 800, 1e9], right=False, labels=["below 100", "100 to 800", "800 or more"])
 rows = []
@@ -135,7 +135,7 @@ for sp in ("PLANT", "HUMAN"):
 pd.DataFrame(rows).to_csv(OUT / "length_bands.tsv", sep="\t", index=False)
 
 # ---------------------------------------------------------------- the original data
-o = pd.read_csv(D / "Dataset_S16_source_data_main_text_figures/Fig1b_Fig1h-k/MSA_depth_with_plddt_34921.csv")
+o = pd.read_csv(D / "Dataset_S11_source_data_main_text_figures/Fig1b_Fig1h-k/MSA_depth_with_plddt_34921.csv")
 o["species"] = "other"
 for key, name in (("Homo sapiens", "HUMAN"), ("Escherichia coli", "ECOLI"), ("Saccharomyces", "YEAST")):
     o.loc[o.organism_scientific.str.contains(key, na=False), "species"] = name

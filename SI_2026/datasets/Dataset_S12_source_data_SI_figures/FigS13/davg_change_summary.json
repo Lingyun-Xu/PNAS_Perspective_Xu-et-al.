@@ -1,0 +1,12 @@
+{
+ "candidates": 175796,
+ "candidate_pool": 179596,
+ "removed": 3800,
+ "median_d_avg_full_pool": 3.748457431793213,
+ "median_d_avg_after": 3.73703670501709,
+ "median_change": -0.011142849922180176,
+ "min_change": -0.027814388275146484,
+ "max_change": 0.02212381362915039,
+ "share_decreased": 0.7245614234681108,
+ "share_increased": 0.27543857653188925
+}

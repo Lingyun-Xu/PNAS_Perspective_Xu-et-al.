@@ -27,10 +27,10 @@ GROUPS = ["Viridiplantae", "Archaea", "Bacteria", "Protist", "Fungi", "Animalia"
 PL = {"Arabidopsis thaliana": "Arabidopsis", "Glycine max": "soybean", "Oryza sativa subsp. japonica": "rice",
       "Zea mays": "maize"}
 
-dis = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet",
+dis = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet",
                       columns=["db_accession", "organism_scientific", "plddt_global", "frac_disordered", "n_idr_30"])
 dis = dis[~dis.db_accession.duplicated(keep=False)]                       # canonical: one model per accession
-td = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+td = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "tax_group7"])
 df = dis.merge(td, on="db_accession", how="inner")
 df["tax_group7"] = sv.norm_group(df.tax_group7.astype(str))

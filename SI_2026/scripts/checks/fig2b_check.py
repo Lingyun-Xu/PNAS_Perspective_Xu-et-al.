@@ -1,5 +1,5 @@
 import pandas as pd
-c = pd.read_csv("/path/to/project/SI_2026/datasets/Dataset_S16_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv", sep="\t")
+c = pd.read_csv("/path/to/project/SI_2026/datasets/Dataset_S11_source_data_main_text_figures/Fig2/Fig2_plotted_counts.tsv", sep="\t")
 b = c[c.panel == "2b"].set_index("group")["count"]
 fig = {"Bacteria": 29.6, "Homo": 27.6, "Other Mammalia": 10.3, "Viruses": 9.1, "Others": 6.9, "Fungi": 6.4, "Viridiplantae": 4.6, "Archaea": 2.7, "Other Vertebrata": 1.6, "Insecta": 1.3}
 b2 = b.copy()

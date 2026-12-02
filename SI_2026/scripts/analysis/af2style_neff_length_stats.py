@@ -2,9 +2,9 @@
 """Neff/length (AF2-style Neff / query length) statistics for the SI tables in which the whole-alignment Neff and
 Neff/length rows were replaced (13 Nov 2026): Tables S9, S11, S22 and S23 (group and among-plant tests)
 and Table S10 (Spearman rho with global pLDDT by group and plant proteome, Fisher z vs plants, Cochran Q).
-Same code and inputs as af2style_neff_stats.py (stats_server.compare / stats_server.correlations on Dataset S10; plant
+Same code and inputs as af2style_neff_stats.py (stats_server.compare / stats_server.correlations on Dataset S5; plant
 proteomes = proteome entries of the four plant species). First recomputes the existing AF2-style Neff rows (and,
-with the Dataset S10 of before 13 Nov 2026, the Neff per residue rows of the whole-alignment Neff, whose columns were
+with the Dataset S5 of before 13 Nov 2026, the Neff per residue rows of the whole-alignment Neff, whose columns were
 then removed) and stops unless they reproduce group_tests.tsv,
 among_plant_dunn.tsv and correlation_tests.tsv. Existing statistics files are not changed; the new rows are written to
 <out>/af2style_neff_length_{group_tests,among_plant_dunn,correlation_tests}.tsv.
@@ -23,11 +23,11 @@ import stats_server as sv  # noqa: E402
 D, ST, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 LABEL, CORR = "Neff/length (AF2-style Neff / query length)", "pLDDT vs Neff/length (AF2-style)"
-S10 = D / "Dataset_S10_alignment_depth/merged_neff.parquet"
-WHOLE = [c for c in ("neff", "neff_per_len") if c in pq.read_schema(S10).names]   # removed from Dataset S10 on 13 Nov 2026
+S10 = D / "Dataset_S5_alignment_depth/merged_neff.parquet"
+WHOLE = [c for c in ("neff", "neff_per_len") if c in pq.read_schema(S10).names]   # removed from Dataset S5 on 13 Nov 2026
 m = pd.read_parquet(S10, columns=["db_accession", "tax_group7", "plddt_global", "source", "AF2-style_Neff",
                                   "query_length"] + WHOLE)
-org = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+org = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                       columns=["db_accession", "organism_scientific"]).drop_duplicates("db_accession")
 m["tax_group7"] = sv.norm_group(m.tax_group7.astype(str))
 m["organism"] = m.db_accession.map(org.set_index("db_accession").organism_scientific)

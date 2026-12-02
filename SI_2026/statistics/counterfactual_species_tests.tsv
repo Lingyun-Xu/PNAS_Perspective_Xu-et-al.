@@ -1,0 +1,3 @@
+comparison	test	statistic	dof	p	effect	effect_name	median_rice	median_maize	median_soybean	median_Arabidopsis
+3800	discordant pairs (real only / AI only) among species, chi-square	1838.0617636010422	3	0.0	0.18076363511466115	Cramer's V				
+3800	paired gain difference (AI - real) among species, Kruskal-Wallis	5102.847639325911	3	0.0	0.03170691595102406	epsilon^2	0.0	0.0	0.0	0.0

@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
-m = pd.read_parquet("/path/to/project/SI_2026/datasets/Dataset_S10_alignment_depth/merged_neff.parquet",
+m = pd.read_parquet("/path/to/project/SI_2026/datasets/Dataset_S5_alignment_depth/merged_neff.parquet",
                     columns=["tax_group7", "msa_raw_depth", "neff", "plddt_global"])
 order = ["All", "Viridiplantae", "Fungi", "Animalia", "Protist", "Parasitic Worms", "Bacteria", "Archaea"]
 for g in order:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the AF2-style Neff of neff_v6/fetch_af2style_neff.py to Dataset S10 (merged_neff.parquet) as the column
+"""Add the AF2-style Neff of neff_v6/fetch_af2style_neff.py to Dataset S5 (merged_neff.parquet) as the column
 AF2-style_Neff, placed after neff_per_len. Each protein takes the value of its assigned alignment (rep_id), as for neff.
 Stops unless every alignment reproduced the Neff of the table (the fetch script recomputes it from the same rows) and
 every existing column stays identical. Safe to rerun: an existing AF2-style_Neff column is replaced.

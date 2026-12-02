@@ -1,6 +1,6 @@
 """Tables S16-S18 with the nearest-PDB distance in the September 2026 PDB (d_nearest_now, Fig. S7 D-F) added, with the
 tests of dtemplate_stats.py (stats_server.py functions). Also recomputes the ESMFold rows of the main statistics files on
-all 92,385 proteins (Dataset S11). Writes to <out_dir>; the caller compares with SI_2026/statistics and installs."""
+all 92,385 proteins (Dataset S6). Writes to <out_dir>; the caller compares with SI_2026/statistics and installs."""
 import sys
 from pathlib import Path
 
@@ -16,7 +16,7 @@ out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- template distances (Tables S16-S18)
-df = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+df = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "plddt_global", "tax_group7", "in_pdb", "organism_scientific",
                               "d_template_min", "d_nearest_asof", "d_nearest_now"])
 df["tax_group7"] = sv.norm_group(df.tax_group7.astype(str))
@@ -42,7 +42,7 @@ pd.concat(among, ignore_index=True).to_csv(out / "dtemplate_among_plant_dunn.tsv
 pd.concat(corr, ignore_index=True).to_csv(out / "dtemplate_correlation_tests.tsv", sep="\t", index=False)
 
 # ---------------------------------------------------------------- ESMFold rows on all 92,385 proteins
-es = pd.read_csv(D / "Dataset_S11_ESMFold_confidence/esmfold_vs_afdb_v6_per_protein.tsv", sep="\t")
+es = pd.read_csv(D / "Dataset_S6_ESMFold_confidence/esmfold_vs_afdb_v6_per_protein.tsv", sep="\t")
 es["tax_group7"] = sv.norm_group(es.tax_group7)
 code = es.proteome_tar.str.extract(r"^UP\d+_\d+_([A-Z0-9]+)_v6")[0]
 es["plant"] = code.map({"ARATH": "Arabidopsis thaliana", "SOYBN": "Glycine max",

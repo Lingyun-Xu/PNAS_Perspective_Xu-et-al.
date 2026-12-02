@@ -15,7 +15,7 @@ Proteins: AFDB v6 entries of the 47 proteomes without their own PDB structure, w
 Uncertainty: 200 bootstrap samples of proteins (main runs). Checks (point estimates): coefficients from plants only or
 from G only; no length in the model.
 Alignment depth (second argument): neff (default since 13 Nov 2026) = log10(AF2-style Neff + 1) of the
-OpenProteinSet alignment assigned to the protein (Dataset S10), proteins without an assigned alignment left out;
+OpenProteinSet alignment assigned to the protein (Dataset S5), proteins without an assigned alignment left out;
 count = log10 of the number of sequences in the AFDB MSA (msa_depths.csv; the version of Table S24 until 13 Nov 2026).
 Usage: python plddt_gap_decomposition.py <out_dir> [neff|count] [bootstrap samples, default 200]"""
 import sys
@@ -36,16 +36,16 @@ AGES = ["all_life", "eukaryotes", "kingdom_only", "family", "species"]
 FACTORS = [("template distance", "d_template_min"), ("alignment depth", "log_depth"), ("disorder", "frac_disordered"),
            ("length", "log_len")]
 
-dis = pd.read_parquet(D / "Dataset_S12_disorder/merged_per_protein.parquet",
+dis = pd.read_parquet(D / "Dataset_S7_disorder/merged_per_protein.parquet",
                       columns=["db_accession", "plddt_global", "plddt_ordered", "frac_disordered", "msa_raw_depth",
                                "length"])
 dis = dis[~dis.db_accession.duplicated(keep=False)]
-td = pd.read_parquet(D / "Dataset_S17_source_data_SI_figures/FigS06_S07/template_distances.parquet",
+td = pd.read_parquet(D / "Dataset_S12_source_data_SI_figures/FigS06_S07/template_distances.parquet",
                      columns=["db_accession", "in_pdb", "d_template_min", "tax_group7"])
 df = dis.merge(td, on="db_accession", how="inner")
 df["group"] = df.tax_group7.replace({"Parasitic Worms": "Parasitic worms"})
 if DEPTH == "neff":
-    nf = pd.read_parquet(D / "Dataset_S10_alignment_depth/merged_neff.parquet", columns=["db_accession", "AF2-style_Neff"])
+    nf = pd.read_parquet(D / "Dataset_S5_alignment_depth/merged_neff.parquet", columns=["db_accession", "AF2-style_Neff"])
     nf = nf[nf["AF2-style_Neff"].notna()].drop_duplicates("db_accession")
     df = df.merge(nf, on="db_accession", how="left")
     has_depth = df["AF2-style_Neff"].notna()
@@ -55,7 +55,7 @@ df = df[~df.in_pdb.astype(bool) & np.isfinite(df.d_template_min) & has_depth & d
 df["log_depth"] = (np.log10(df["AF2-style_Neff"] + 1) if DEPTH == "neff" else np.log10(df.msa_raw_depth.clip(lower=1)))
 print(f"alignment depth: {DEPTH}; proteins: {len(df):,}", flush=True)
 df["log_len"] = np.log10(df.length)
-age = pd.read_csv(D / "Dataset_S14_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t",
+age = pd.read_csv(D / "Dataset_S9_published_gene_ages/published_gene_ages_afdb_v6.tsv", sep="\t",
                   usecols=["db_accession", "proteome", "age_bin"]).drop_duplicates("db_accession")
 sp = df.merge(age, on="db_accession", how="inner")
 sp = sp[sp.age_bin.isin(AGES)].copy()

@@ -1,0 +1,5 @@
+test	statistic	dof	p	effect	effect_name	counts
+age-bin composition sel3800 vs pdb3825	2948.8079175858247	3.0	0.0	0.6711741809524415	Cramer's V	sel3800: all_life=705, eukaryotes=196, kingdom_only=1550, family_or_genus=1118; pdb3825: all_life=2558, eukaryotes=104, kingdom_only=279, family_or_genus=36
+sel3800: pLDDT across age bins (Kruskal-Wallis)	1027.8308259464964		1.650801221405143e-222	0.28806917767558754	epsilon^2	
+sel3800: trend of pLDDT with younger age (Spearman, age rank 0-3)	-0.534849892336806		2.5009783670853994e-263	-0.534849892336806	Spearman rho	
+sel3800: age-bin composition among plant species	632.0709223136193	9.0	2.7276917511879654e-130	0.2452461564609825	Cramer's V	Arabidopsis: all_life=38, eukaryotes=13, kingdom_only=124, family_or_genus=183; maize: all_life=265, eukaryotes=74, kingdom_only=350, family_or_genus=207; rice: all_life=132, eukaryotes=37, kingdom_only=608, family_or_genus=671; soybean: all_life=241, eukaryotes=71, kingdom_only=451, family_or_genus=38
