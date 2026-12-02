@@ -23,8 +23,7 @@ The 4 dataset files of 50 MB or more (about 1.3 GB) are in the Zenodo record htt
 ## Environment
 
 Python 3.10; package versions are in `requirements.txt`. File paths in the scripts are placeholders (`/path/to/...`)
-for the folders of the original analysis; some scripts need modules of the original pipelines that are not included
-(see `scripts/README.md`).
+for the folders of the original analysis.
 
 ## Data sources
 

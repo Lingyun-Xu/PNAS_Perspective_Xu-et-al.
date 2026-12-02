@@ -1,0 +1,20 @@
+part	group	value	what	p	p_holm_21_pairs
+subsamples	Animalia	100.0	% of 1,000 subsamples with p_Holm < 0.05		
+subsamples	Archaea	100.0	% of 1,000 subsamples with p_Holm < 0.05		
+subsamples	Bacteria	100.0	% of 1,000 subsamples with p_Holm < 0.05		
+subsamples	Fungi	100.0	% of 1,000 subsamples with p_Holm < 0.05		
+subsamples	Parasitic Worms	32.2	% of 1,000 subsamples with p_Holm < 0.05		
+subsamples	Protist	55.0	% of 1,000 subsamples with p_Holm < 0.05		
+proteomes	all seven	37.35418777440054	Kruskal-Wallis H, 47 proteomes	1.5019425595812076e-06	
+proteomes	Bacteria	-3.564122265747342	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	0.002190454598895596	0.006936439563169387
+proteomes	Fungi	-1.220412702711292	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	0.8282515177889511	1.0
+proteomes	Parasitic Worms	-0.07480286332371107	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	1.0	1.0
+proteomes	Animalia	-1.2616829917341383	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	0.8282515177889511	1.0
+proteomes	Protist	0.48924605479008165	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	1.0	1.0
+proteomes	Archaea	-2.31576465933972	Dunn z, plants versus the group (p, Holm over the six comparisons with plants)	0.10285560909942029	0.28799570547837683
+releases	2021	459.0	pdb3825 sequences first released in this year		
+releases	2022	726.0	pdb3825 sequences first released in this year		
+releases	2023	613.0	pdb3825 sequences first released in this year		
+releases	2024	622.0	pdb3825 sequences first released in this year		
+releases	2025	724.0	pdb3825 sequences first released in this year		
+releases	2026	626.0	pdb3825 sequences first released in this year		

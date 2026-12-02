@@ -118,8 +118,7 @@ Fig2/   composition pies (percentages printed on the figure; counts below)
 
 Fig3/   free-energy maps of the plant proteins (nearest-reference distance versus average homolog distance) during the
         AI-guided selections of the first version of main-text Fig. 4 (then Fig. 3f-t), one file per reference set;
-        each file holds the plotted rounds (the maps of the first selection, panels a-e of that figure, are archived and
-        are not part of the SI):
+        each file holds the plotted rounds:
   Fig3f-j_thermostability.tsv.gz                          rounds 0, 1 and 20 (f, g, h; 500 proteins per round)
   Fig3k-o_MaveDB.tsv.gz                                    rounds 0, 1 and 40 (k, l, m; 50 per round)
   Fig3p-t_mdCATH.tsv.gz                                    rounds 0, 1 and 20 (p, q, r; 500 per round)
@@ -129,7 +128,7 @@ Fig3/   free-energy maps of the plant proteins (nearest-reference distance versu
   panels (i, j, n, o, s, t) are differences between these maps. Rounds were matched to the published panels by
   file names and the figure legend (image index = round + 1); the 2026 plotting code was not found.
 
-Fig. 4 of the first version: a reused the maps of the first selection (archived); b is a schematic without data.
+Fig. 4 of the first version is a schematic without data.
 
 Fig4_AFDB_v6/   main-text Fig. 4 recomputed on the AFDB v6 candidate pool of main-text Fig. 3 (179,596 unique sequences of
                 the AFDB v6 Viridiplantae proteins without a SIFTS-mapped PDB chain; SI Section 3). Selection as in the

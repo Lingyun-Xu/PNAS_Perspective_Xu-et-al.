@@ -10,3 +10,7 @@ pillow==9.5.0
 openpyxl==3.1.5
 # only for build_s16.py and checks/fig1dg_ref.py (reading PyTorch tensors)
 torch==2.5.1
+# only for the UMAP and HDBSCAN scripts
+scikit-learn
+umap-learn
+hdbscan
