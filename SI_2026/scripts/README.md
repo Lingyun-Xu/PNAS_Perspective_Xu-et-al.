@@ -36,6 +36,7 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `set2_selection_states.py` | sel3800, the selection against the baseline template pool (38 rounds of 100), with the states of the rounds (cluster). Needs compute_distances, plant_library_distances and select_plants (not included) |
 | `set2_compare_sets.py` | sel3800 versus the plant proteins solved in 2021-2026 and random plant proteins (Dataset S10; Table S33, Fig. S19) |
 | `embedding_distances.py` | Euclidean distances between ESM-2 mean embeddings (used by fig4_v6_selection.py) |
+| `local_stats.py` | statistics of the comparison tables: real versus AI-selected additions (Table S27), template searches (Table S29), gene ages, AFDB v4 groups and crop species; writes `statistics/search_tests.tsv`, `counterfactual_*.tsv`, `genera_tests.tsv`, `v4_*.tsv` and `sets_among_species.tsv` |
 | `nolabel_hook.py` | re-exports the figures of a plotting script as label-free panels |
 | `exact_p.py` | exact p values of correlation tests that underflow double precision (used by fig1_stats.py and si_pnas_cluster.py) |
 | `fig1_stats.py` | statistics of main-text Fig. 1b and 1h-k of the first version, with the code of the 2024 notebook |
@@ -51,6 +52,25 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `esm_corr_92385.py` | ESMFold correlations by group and plant proteome (Dataset S6). Needs stats_server |
 | `plant_plddt_factors.py` | joint model of what determines the pLDDT of plant proteins |
 | `plddt_gap_decomposition.py` | decomposition of the pLDDT gap between plants and the other groups |
+
+## search/ (HHsearch and Foldseek template searches; cluster)
+
+Template pools: September 2026 PDB (`pdbonly`), baseline (`minus3825`, without the 3,825 recent plant sequences) and
+baseline plus sel3800 (`set2`). HH-suite, MMseqs2 and Foldseek are called as command-line programs.
+
+| Script | Purpose |
+|---|---|
+| `common.py` | shared paths and helpers |
+| `build_hhdb_variant.py` | HH-suite databases of the September 2026 PDB and of the baseline template pool |
+| `set2_build_hhdb.py` | HH-suite database of the baseline template pool plus sel3800 |
+| `run_hhsearch_variant.py` | HHsearch of the 25,688 plant UniClust30 representative alignments against the first two databases |
+| `run_hhsearch_reps.py` | functions used by run_hhsearch_variant.py (hit parsing, output) |
+| `set2_run_hhsearch.py` | the same searches against the baseline plus sel3800 |
+| `export_foldseek_query_accs.py`, `stage_plant_queries_server.py`, `build_foldseek_query_db.py` | Foldseek query database of the AFDB v6 plant models |
+| `download_pdb_mmcif.py` | PDB coordinate files for the Foldseek target databases |
+| `foldseek_variant.py` | Foldseek databases and searches of the September 2026 PDB and the baseline template pool |
+| `set2_foldseek.py` | Foldseek database (with the AFDB v6 models of sel3800) and searches of the baseline plus sel3800 |
+| `set2_search_density.py` | top-hit changes, cohorts and first hits (Dataset S12, folder FigS15_S18; Figs. S13-S16, Table S28). Needs plant_library_distances and select_plants (not included) |
 
 ## datasets/ (building the SI datasets)
 
