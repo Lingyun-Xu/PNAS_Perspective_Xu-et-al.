@@ -14,6 +14,11 @@ Some scripts import modules of the original pipelines that are not in this repos
 `plot_merged_7groups`, `plot_plddt_density`, `plot_precise_esm`, `plot_published_suite`, `plot_template_distances`,
 `select_plants`, `compute_distances`, `plant_library_distances` and `family_metrics`.
 
+`fig1_stats.py`, `fig1hk_v6.py`, `orig_fig1b_why.py`, `af2style_neff_stats.py`, `neff_two_peaks.py`, `t11_check.py`,
+`t11_check4.py`, `jsd_grid.py` and `genera_verify.py` also use the whole-alignment Neff columns (`neff`, `neff_per_len`)
+that were removed from the datasets on 13 November 2026; to rerun them, use the earlier Datasets in the history of this
+repository.
+
 ## analysis/ (figures and statistics)
 
 | Script | Purpose |
@@ -25,6 +30,10 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `plot_neff_sets.py` | Fig. S17 and Table S30, alignment depth of the compared protein sets |
 | `fetch_af2style_neff.py` | AF2-style Neff of the OpenProteinSet alignments (per column, median across columns; needs torch and a GPU) |
 | `af2style_neff_stats.py` | statistics of AF2-style Neff by group and plant proteome. Needs stats_server (not included) |
+| `af2style_neff_length_stats.py` | statistics of Neff/length (Tables S9-S11, S22 and S23). Needs stats_server (not included) |
+| `figS4_msa_1x3.py` | Fig. S4, global pLDDT versus the number of sequences in the MSA, Neff and Neff/length |
+| `figS8_published_ages_9species.py` | Fig. S8, published gene ages of nine species. Needs plot_published_suite (not included) |
+| `table_s19_human.py` | human rows of Table S19 and Dataset S9 |
 | `two_peaks_server.py` | column coverage of the alignments, and the three OpenProteinSet alignments of the same PDB chains (used by neff_two_peaks.py) |
 | `neff_two_peaks.py` | why Neff and AF2-style Neff have two peaks (SI Section 1); tables in `statistics/neff_two_peaks/` |
 | `maintext_fig1_species_tests.py` | Kruskal-Wallis and Dunn's tests of main-text Fig. 1 (four plant proteomes versus *E. coli*, *S. cerevisiae* and *H. sapiens*: closest-template distance, AF2-style Neff per residue, global pLDDT); table in `statistics/main_text_fig1/` |
@@ -37,6 +46,9 @@ Some scripts import modules of the original pipelines that are not in this repos
 | `set2_compare_sets.py` | sel3800 versus the plant proteins solved in 2021-2026 and random plant proteins (Dataset S10; Table S33, Fig. S19) |
 | `embedding_distances.py` | Euclidean distances between ESM-2 mean embeddings (used by fig4_v6_selection.py) |
 | `local_stats.py` | statistics of the comparison tables: real versus AI-selected additions (Table S27), template searches (Table S29), gene ages, AFDB v4 groups and crop species; writes `statistics/search_tests.tsv`, `counterfactual_*.tsv`, `genera_tests.tsv`, `v4_*.tsv` and `sets_among_species.tsv` |
+| `fig4_v6_selection.py` | main-text Fig. 4, selection on the AFDB v6 candidate pool with three template pools (cluster). Uses embedding_distances.py; needs compute_distances, plant_library_distances and select_plants (not included) |
+| `fig4_v6_panels.py` | main-text Fig. 4, panels. Needs fig3_s13_panels (not included) |
+| `build_thermo_library.py`, `build_mega_d1.py` | thermostability template pool of main-text Fig. 4 and the sequences of the mega-scale Dataset 1 |
 | `nolabel_hook.py` | re-exports the figures of a plotting script as label-free panels |
 | `exact_p.py` | exact p values of correlation tests that underflow double precision (used by fig1_stats.py and si_pnas_cluster.py) |
 | `fig1_stats.py` | statistics of main-text Fig. 1b and 1h-k of the first version, with the code of the 2024 notebook |
@@ -79,6 +91,8 @@ baseline plus sel3800 (`set2`). HH-suite, MMseqs2 and Foldseek are called as com
 | `build_s16.py` | Dataset S11, source data of the main-text figures (reads PyTorch tensors; needs torch) |
 | `add_af2style_neff.py` | adds AF2-style Neff to Dataset S5 |
 | `add_af2style_neff_other_datasets.py` | adds AF2-style Neff to the selection, homolog-class and gene-age datasets and FigS20 (Datasets S1, S8, S9 and S12) |
+| `build_s16_fig4.py` | Dataset S11 folder Fig4_AFDB_v6 (source data of main-text Fig. 4) |
+| `drop_wholealignment_neff.py` | removes the whole-alignment Neff columns from the datasets (13 November 2026) |
 | `s17_prepare.py` | Dataset S12: the round arrays of Fig. S10D-I (folder FigS12) to TSV, and a summary of every table |
 | `set2_build_dataset_s2.py` | Dataset S1 (Excel), the 3,800 proteins of sel3800 |
 | `set2_genera_ages.py` | gene ages of sel3800 (Dataset S12, folder FigS20) |
@@ -90,6 +104,7 @@ baseline plus sel3800 (`set2`). HH-suite, MMseqs2 and Foldseek are called as com
 
 | Script | Purpose |
 |---|---|
+| `compare_embeddings.py` | embeddings of the template pools of the first version of Fig. 4 versus the current extractor |
 | `fig1dg_ref.py` | the Fig. 1d-g plant distances of the first version equal round 0 of its Fig. 3b |
 | `fig1hk_source.py` | Jensen-Shannon distances of the original Fig. 1h-k table |
 | `fig2_counts_post.py` | tidies the Fig. 2 plotted-count table of Dataset S11 |
