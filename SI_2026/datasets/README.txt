@@ -54,7 +54,7 @@ Dataset_S7_disorder/merged_per_protein.parquet (+ D1_binned.csv, D2_per_proteome
     plddt_global, msa_raw_depth, n_templates, length.
     disorder_vs_template_correlations.tsv, difference_from_plants_matched.tsv (with the values for each plant
     proteome) and difference_from_plants_sensitivity.tsv: the comparison of disorder with template distance and MSA
-    depth (comprehensive SI only), from disorder_template_analysis.py with the template distances of Dataset S12
+    depth (not used in the current SI), from disorder_template_analysis.py with the template distances of Dataset S12
     (FigS06_S07/template_distances.parquet).
     disorder_by_group_descriptive.tsv, disorder_group_tests.tsv, disorder_among_plant_dunn.tsv and
     disorder_pLDDT_correlation_tests.tsv: the statistics of the disorder table of the SI (Table S16;
