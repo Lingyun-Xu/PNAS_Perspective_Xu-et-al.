@@ -99,12 +99,38 @@ baseline plus sel3800 (`set2`). HH-suite, MMseqs2 and Foldseek are called as com
 | `run_hhsearch_variant.py` | HHsearch of the 25,688 plant UniClust30 representative alignments against the first two databases |
 | `run_hhsearch_reps.py` | functions used by run_hhsearch_variant.py (hit parsing, output) |
 | `set2_run_hhsearch.py` | the same searches against the baseline plus sel3800 |
-| `export_plant_reps.py`, `fetch_a3m.py`, `extract_reps.py`, `stage_rep_a3m.py` | OpenProteinSet alignments of the 25,688 plant UniClust30 representatives, the HHsearch queries |
+| `export_plant_reps.py`, `stage_rep_a3m.py` | OpenProteinSet alignments of the 25,688 plant UniClust30 representatives, the HHsearch queries |
 | `export_foldseek_query_accs.py`, `stage_plant_queries_server.py`, `build_foldseek_query_db.py` | Foldseek query database of the AFDB v6 plant models |
 | `download_pdb_mmcif.py` | PDB coordinate files for the Foldseek target databases |
 | `foldseek_variant.py` | Foldseek databases and searches of the September 2026 PDB and the baseline template pool |
 | `set2_foldseek.py` | Foldseek database (with the AFDB v6 models of sel3800) and searches of the baseline plus sel3800 |
 | `set2_search_density.py` | top-hit changes, cohorts and first hits (Dataset S12, folder FigS15_S18; Figs. S13-S16, Table S28) |
+
+## pipeline/ (data behind the datasets)
+
+| Script | Purpose |
+|---|---|
+| `extract_v6.py`, `fetch_missing_v6.py`, `join_v6.py`, `add_taxonomy.py` | AFDB v6 models: fields read from the mmCIF files, models missing from the archives, joined tables, taxonomic groups (Datasets S3 and S4) |
+| `merged_stats_and_scatter.py`, `plot_scatter_paper_style.py` | merged set of the 47 proteomes and Swiss-Prot: group tables and plots |
+| `plddt_v4_vs_v6.py` | AFDB v4 versus v6 (Fig. S1, Table S3) |
+| `export_merged.py`, `map_clusters.py`, `list_unfiltered.py`, `index_zips.py`, `fetch_neff.py`, `join_neff.py` | OpenProteinSet alignments: assignment to the AFDB v6 proteins (UniClust30 2018_08; Table S6), download, Neff and joined table (Dataset S5; fetch_af2style_neff.py in analysis/ for the Neff of the SI) |
+| `03_rcsb_release_dates.py`, `04_count_candidates.py`, `05_export_jobs.py`, `06_extract_af_ca.py`, `07_fetch_pdb.py`, `08_compute_lddt.py`, `09_analyze.py`, `cif_ca.py` | accuracy of AFDB v6 models against experimental structures (Fig. S2, Table S4), in this order |
+| `export_hashes.py`, `fetch_batch.py`, `fetch_precise.py`, `plot_esmfold.py` | ESM Atlas confidence (Dataset S6; Fig. S3, Table S5) |
+| `run_aiupred.py`, `disorder_analysis.py`, `family_case.py`, `run_adopt.py` | intrinsic disorder (Dataset S7; Fig. S7, Table S16), enzyme families, and ADOPT on a subset |
+| `export_fastas.py`, `panel_strata.py`, `plot_panel_bins.py` | homolog classes within the 47 proteomes (Dataset S8; Fig. S9, Table S18) |
+| `sample_nr_queries.py`, `download_nr.py` | balanced sample and NCBI nr for GenEra (Dataset S9) |
+| `fetch_pdb_chains.py`, `export_seqres_ids.py`, `build_pdb_fasta.py`, `build_complete_fasta.py`, `lookup_residue_parents.py`, `export_af_queries.py` | PDB and AFDB sequences for the embeddings |
+| `extract_mean_shards.py`, `extract_brandes_shards.py`, `brandes_windows.py` | ESM-2 (650M) mean embeddings |
+| `plot_plant_library.py` | plots of the two distances of the plant proteins |
+
+## main_figures/ (main-text figures)
+
+| Script | Purpose |
+|---|---|
+| `fig1_panels.py` | Fig. 1, panels |
+| `fetch_uniprot_taxonomy.py`, `fig2_panels.py`, `fig2c_all_rows.py` | Fig. 2, counts and panels |
+| `fig3_set2_panels.py`, `fig34_suggested_layout.py`, `pool_to_sel3800.py` | Fig. 3, panels and distances |
+| `maintext_statistics.py` | statistics of the main-text figures |
 
 ## datasets/ (building the SI datasets)
 

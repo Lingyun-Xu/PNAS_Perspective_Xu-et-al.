@@ -14,3 +14,10 @@ torch==2.5.1
 scikit-learn
 umap-learn
 hdbscan
+# only for pipeline/ and main_figures/
+requests
+seaborn
+statsmodels
+fair-esm
+onnxruntime
+# AIUPred (run_aiupred.py) is installed from its own distribution

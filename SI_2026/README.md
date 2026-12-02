@@ -9,8 +9,8 @@ and the resulting statistics tables.
 ```
 datasets/     Datasets S1-S12, numbered as in the SI; datasets/README.txt describes every file and its columns,
               Dataset_S11_* and Dataset_S12_* have their own README.txt (source data of the main-text and SI figures)
-scripts/      analysis/ (figures and statistics), search/ (HHsearch and Foldseek), datasets/ (building the datasets),
-              checks/ (verifications);
+scripts/      analysis/ (figures and statistics), search/ (HHsearch and Foldseek), pipeline/ (data behind
+              the datasets), main_figures/, datasets/ (building the datasets), checks/ (verifications);
               scripts/README.md lists every script
 statistics/   statistics tables behind the SI (tab-separated); main_text_fig1/ holds those of main-text Fig. 1
 ```
